@@ -73,6 +73,25 @@ var STRINGS = {
     infoSrc: 'source d\'information',
     about2: 'Toutes les photos viennent de Wikimedia Commons sous des licences libres qui permettent la réutilisation avec attribution, ou sont dans le domaine public. La voix du récit est générée par intelligence artificielle, et les informations proviennent des sources documentées indiquées avec chaque œuvre.',
     about3: 'Le projet est conçu pour que de nouvelles salles, civilisations et langues puissent être ajoutées à partir de fichiers de données séparés, sans modifier le moteur.'
+  },
+  'es': {
+    appTitle: 'Los museos virtuales',
+    chooseMuseum: 'Elige un museo:',
+    sub: 'Prototipo · las piezas cuentan su propia historia',
+    langLabel: 'Elige tu idioma:',
+    avatarLabel: 'Elige a tu explorador:',
+    hint: '🖥️ Ordenador: camina con las flechas o WASD<br>📱 Móvil: arrastra el dedo por la pantalla para caminar<br>Ponte frente a cualquier estatua u obra y pulsa el botón para escuchar su historia',
+    start: 'Empezar la visita 🚪',
+    talk: '🗣️ Escuchar: ',
+    replay: '🔊 Escuchar otra vez',
+    photo: 'Foto: ',
+    tip: 'Ponte frente a una pieza para escucharla',
+    aboutTitle: 'Acerca del proyecto',
+    about1: 'Un prototipo gratuito: un museo virtual donde el visitante pasea con su personaje, y cuando se pone frente a una pieza y pulsa el botón, la pieza cuenta su historia en el idioma del visitante.',
+    aboutSources: 'Fuentes y licencias',
+    infoSrc: 'fuente de información',
+    about2: 'Todas las fotos provienen de Wikimedia Commons con licencias libres que permiten reutilizarlas con atribución, o son de dominio público. La voz de la narración está generada por inteligencia artificial, y la información procede de las fuentes documentadas que se indican con cada pieza.',
+    about3: 'El proyecto está hecho para que se puedan añadir nuevas salas, civilizaciones e idiomas desde archivos de datos separados, sin cambiar el motor.'
   }
 };
 
@@ -96,7 +115,7 @@ function L(obj) {
   if (LANG !== 'ar-EG' && obj.en != null) return obj.en;
   return obj['ar-EG'];
 }
-function langTag() { return LANG === 'en' ? 'en-US' : LANG === 'fr' ? 'fr-FR' : 'ar-EG'; }
+function langTag() { return LANG === 'en' ? 'en-US' : LANG === 'fr' ? 'fr-FR' : LANG === 'es' ? 'es-ES' : 'ar-EG'; }
 
 var museum = null, hall = null, T = null, hallIndex = 0, currentMuseumId = null;
 var G = ['𓋹', '𓂀', '𓆣', '𓅓', '𓊵', '𓏏', '𓇳', '𓈖'];
@@ -175,7 +194,7 @@ function fallbackTTS(full) {
   var u = new SpeechSynthesisUtterance(full);
   u.lang = langTag();
   u.rate = 0.95;
-  var pref = LANG === 'en' ? 'en' : LANG === 'fr' ? 'fr' : 'ar';
+  var pref = LANG === 'en' ? 'en' : LANG === 'fr' ? 'fr' : LANG === 'es' ? 'es' : 'ar';
   var vs = speechSynthesis.getVoices().filter(function (v) { return v.lang && v.lang.indexOf(pref) === 0; });
   if (vs.length) u.voice = vs[0];
   speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -184,7 +203,9 @@ function speakExhibit(ex) {
   stopSpeech();
   var full = L(ex.data.text);
   dlgText.textContent = '';
-  var src = ex.data.audio[LANG] || (LANG !== 'ar-EG' && ex.data.audio.en) || ex.data.audio['ar-EG'];
+  var hasOwnText = ex.data.text[LANG] != null;
+  var src = ex.data.audio[LANG] || (!hasOwnText && LANG !== 'ar-EG' && ex.data.audio.en) || (!hasOwnText && ex.data.audio['ar-EG']);
+  if (!src) { fallbackTTS(full); return; }
   var a = new Audio(src);
   curAudio = a;
   var playing = false, fellBack = false;
@@ -520,6 +541,7 @@ function applyStrings() {
   $('lang-ar-EG').classList.toggle('sel', LANG === 'ar-EG');
   $('lang-en').classList.toggle('sel', LANG === 'en');
   $('lang-fr').classList.toggle('sel', LANG === 'fr');
+  $('lang-es').classList.toggle('sel', LANG === 'es');
   var btns = avatarRow.querySelectorAll('.avBtn');
   for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('sel', i === AVATAR);
 }
@@ -532,6 +554,7 @@ function setLang(l) {
 $('lang-ar-EG').addEventListener('click', function () { setLang('ar-EG'); });
 $('lang-en').addEventListener('click', function () { setLang('en'); });
 $('lang-fr').addEventListener('click', function () { setLang('fr'); });
+$('lang-es').addEventListener('click', function () { setLang('es'); });
 
 function buildAvatarRow() {
   avatarRow.innerHTML = '';
