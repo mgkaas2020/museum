@@ -54,6 +54,25 @@ var STRINGS = {
     infoSrc: 'information source',
     about2: 'All photos come from Wikimedia Commons under free licenses that allow reuse with attribution, or are in the public domain. The narration voice is AI-generated, and the information is taken from the documented sources listed with each exhibit.',
     about3: 'The project is built so that new halls, civilizations and languages can be added from separate data files, with no changes to the engine.'
+  },
+  'fr': {
+    appTitle: 'Les musées virtuels',
+    chooseMuseum: 'Choisissez un musée :',
+    sub: 'Prototype · les œuvres racontent leur propre histoire',
+    langLabel: 'Choisissez votre langue :',
+    avatarLabel: 'Choisissez votre explorateur :',
+    hint: '🖥️ Ordinateur : marchez avec les flèches ou WASD<br>📱 Mobile : faites glisser votre doigt sur l\'écran pour marcher<br>Placez-vous devant une statue ou une œuvre et appuyez sur le bouton pour écouter son histoire',
+    start: 'Commencer la visite 🚪',
+    talk: '🗣️ Écouter : ',
+    replay: '🔊 Réécouter',
+    photo: 'Photo : ',
+    tip: 'Placez-vous devant une œuvre pour l\'écouter',
+    aboutTitle: 'À propos du projet',
+    about1: 'Un prototype gratuit : un musée virtuel où le visiteur se promène avec son personnage, et quand il se place devant une œuvre et appuie sur le bouton, l\'œuvre raconte son histoire dans la langue du visiteur.',
+    aboutSources: 'Sources et licences',
+    infoSrc: 'source d\'information',
+    about2: 'Toutes les photos viennent de Wikimedia Commons sous des licences libres qui permettent la réutilisation avec attribution, ou sont dans le domaine public. La voix du récit est générée par intelligence artificielle, et les informations proviennent des sources documentées indiquées avec chaque œuvre.',
+    about3: 'Le projet est conçu pour que de nouvelles salles, civilisations et langues puissent être ajoutées à partir de fichiers de données séparés, sans modifier le moteur.'
   }
 };
 
@@ -72,7 +91,12 @@ try {
 if (!STRINGS[LANG]) LANG = 'ar-EG';
 var STR = STRINGS[LANG];
 
-function L(obj) { return obj[LANG] != null ? obj[LANG] : obj['ar-EG']; }
+function L(obj) {
+  if (obj[LANG] != null) return obj[LANG];
+  if (LANG !== 'ar-EG' && obj.en != null) return obj.en;
+  return obj['ar-EG'];
+}
+function langTag() { return LANG === 'en' ? 'en-US' : LANG === 'fr' ? 'fr-FR' : 'ar-EG'; }
 
 var museum = null, hall = null, T = null, hallIndex = 0, currentMuseumId = null;
 var G = ['𓋹', '𓂀', '𓆣', '𓅓', '𓊵', '𓏏', '𓇳', '𓈖'];
@@ -149,9 +173,9 @@ function fallbackTTS(full) {
   typeText(full, null);
   if (!('speechSynthesis' in window)) return;
   var u = new SpeechSynthesisUtterance(full);
-  u.lang = LANG === 'en' ? 'en-US' : 'ar-EG';
+  u.lang = langTag();
   u.rate = 0.95;
-  var pref = LANG === 'en' ? 'en' : 'ar';
+  var pref = LANG === 'en' ? 'en' : LANG === 'fr' ? 'fr' : 'ar';
   var vs = speechSynthesis.getVoices().filter(function (v) { return v.lang && v.lang.indexOf(pref) === 0; });
   if (vs.length) u.voice = vs[0];
   speechSynthesis.cancel(); speechSynthesis.speak(u);
@@ -160,7 +184,7 @@ function speakExhibit(ex) {
   stopSpeech();
   var full = L(ex.data.text);
   dlgText.textContent = '';
-  var src = ex.data.audio[LANG] || ex.data.audio['ar-EG'];
+  var src = ex.data.audio[LANG] || (LANG !== 'ar-EG' && ex.data.audio.en) || ex.data.audio['ar-EG'];
   var a = new Audio(src);
   curAudio = a;
   var playing = false, fellBack = false;
@@ -339,7 +363,7 @@ function drawExhibit(ex, idx) {
   ctx.strokeStyle = '#8a6d3b'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.fillStyle = T.text; ctx.font = '700 17px Cairo, Tahoma, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.direction = LANG === 'en' ? 'ltr' : 'rtl';
+  ctx.direction = LANG === 'ar-EG' ? 'rtl' : 'ltr';
   ctx.fillText(L(ex.data.name), pl.x + pl.w / 2, pl.y + pl.h / 2 + 1);
   ctx.fillStyle = T.pedestal; roundRect(pd.x, pd.y, pd.w, pd.h, 8); ctx.fill();
   ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
@@ -412,7 +436,7 @@ function render() {
   }
   ctx.fillStyle = '#f0d987';
   ctx.font = '800 26px Cairo, Tahoma, sans-serif';
-  ctx.direction = LANG === 'en' ? 'ltr' : 'rtl';
+  ctx.direction = LANG === 'ar-EG' ? 'rtl' : 'ltr';
   ctx.fillText(L(museum.name) + ' · ' + L(hall.name), WORLD.w / 2, 20);
   ctx.fillStyle = 'rgba(240,217,135,.75)';
   ctx.font = '600 15px Cairo, Tahoma, sans-serif';
@@ -482,8 +506,8 @@ function buildAbout() {
 /* ---------- شاشة البداية ---------- */
 function applyStrings() {
   STR = STRINGS[LANG];
-  document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
-  document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  document.documentElement.lang = LANG === 'ar-EG' ? 'ar' : LANG;
+  document.documentElement.dir = LANG === 'ar-EG' ? 'rtl' : 'ltr';
   introTitle.textContent = museum ? L(museum.name) : STR.appTitle;
   museumLabel.textContent = STR.chooseMuseum;
   if (!started) buildMuseumChooser();
@@ -495,6 +519,7 @@ function applyStrings() {
   startBtn.textContent = STR.start;
   $('lang-ar-EG').classList.toggle('sel', LANG === 'ar-EG');
   $('lang-en').classList.toggle('sel', LANG === 'en');
+  $('lang-fr').classList.toggle('sel', LANG === 'fr');
   var btns = avatarRow.querySelectorAll('.avBtn');
   for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('sel', i === AVATAR);
 }
@@ -506,6 +531,7 @@ function setLang(l) {
 }
 $('lang-ar-EG').addEventListener('click', function () { setLang('ar-EG'); });
 $('lang-en').addEventListener('click', function () { setLang('en'); });
+$('lang-fr').addEventListener('click', function () { setLang('fr'); });
 
 function buildAvatarRow() {
   avatarRow.innerHTML = '';
