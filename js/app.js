@@ -280,7 +280,24 @@ hallPrev.addEventListener('click', function () { setHall(hallIndex - 1); });
 hallNext.addEventListener('click', function () { setHall(hallIndex + 1); });
 
 /* ---------- التنقل بين القاعات والمتاحف ---------- */
+function updateWingBar() {
+  var bar = document.getElementById('wingBar');
+  if (!bar) return;
+  if (!started || !museum || museum.halls.length < 2) { bar.classList.add('hidden'); return; }
+  bar.innerHTML = '';
+  museum.halls.forEach(function (hl, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'wingPill' + (i === hallIndex ? ' sel' : '');
+    b.textContent = L(hl.name);
+    b.setAttribute('aria-current', i === hallIndex ? 'true' : 'false');
+    b.addEventListener('click', function () { setHall(i); });
+    bar.appendChild(b);
+    if (i === hallIndex) setTimeout(function () { b.scrollIntoView({ inline: 'center', block: 'nearest' }); }, 0);
+  });
+  bar.classList.remove('hidden');
+}
 function updateHallNav() {
+  updateWingBar();
   if (!started || !museum || museum.halls.length < 2) {
     hallPrev.classList.add('hidden');
     hallNext.classList.add('hidden');
@@ -321,6 +338,7 @@ function goHome() {
   homeBtn.classList.add('hidden');
   hallPrev.classList.add('hidden');
   hallNext.classList.add('hidden');
+  var wb = document.getElementById('wingBar'); if (wb) wb.classList.add('hidden');
   intro.classList.remove('hidden');
   buildMuseumChooser();
   applyStrings();
@@ -458,7 +476,7 @@ function render() {
   ctx.fillStyle = '#f0d987';
   ctx.font = '800 26px Cairo, Tahoma, sans-serif';
   ctx.direction = LANG === 'ar-EG' ? 'rtl' : 'ltr';
-  ctx.fillText(L(museum.name) + ' · ' + L(hall.name), WORLD.w / 2, 20);
+  if (museum.halls.length < 2) ctx.fillText(L(museum.name) + ' · ' + L(hall.name), WORLD.w / 2, 20);
   ctx.fillStyle = 'rgba(240,217,135,.75)';
   ctx.font = '600 15px Cairo, Tahoma, sans-serif';
   ctx.fillText(STR.tip, WORLD.w / 2, WORLD.h - 20);
@@ -594,7 +612,8 @@ function applyStrings() {
   $('lang-fr').classList.toggle('sel', LANG === 'fr');
   $('lang-es').classList.toggle('sel', LANG === 'es');
   var btns = avatarRow.querySelectorAll('.avBtn');
-  for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('sel', i === AVATAR);
+  for (var i = 0; i < btns.length; i++) { btns[i].classList.toggle('sel', i === AVATAR); btns[i].setAttribute('aria-pressed', i === AVATAR ? 'true' : 'false'); }
+  ['ar-EG', 'en', 'fr', 'es'].forEach(function (l) { $('lang-' + l).setAttribute('aria-pressed', LANG === l ? 'true' : 'false'); });
 }
 function setLang(l) {
   LANG = l;
