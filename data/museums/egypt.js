@@ -1,6 +1,6 @@
-/* بيانات المتحف المصري: ألوان وقاعات ومعروضات، بيانات فقط بلا كود.
-   كل نص قابل للترجمة على شكل { 'ar-EG': ..., 'en': ... }، وإضافة لغة جديدة = مفتاح جديد.
-   eraVideo: خانة اختيارية لاحقة، فيديو قصير ينقل الزائر لعصر المعروض (لكل لغة). null = غير متاح بعد. */
+/* بيانات المتحف المصري: أجنحة حسب عصر الحضارة. بيانات فقط بلا كود.
+   كل نص قابل للترجمة على شكل { 'ar-EG': ..., 'en': ... }.
+   eraVideo: خانة اختيارية لاحقة، فيديو قصير ينقل الزائر لعصر المعروض. */
 window.MUSEUM_DATA = {
   id: 'egypt',
   name: { 'ar-EG': 'المتحف المصري الافتراضي', 'en': 'The Virtual Egyptian Museum' },
@@ -11,7 +11,7 @@ window.MUSEUM_DATA = {
   halls: [
     {
       id: 'kings',
-      name: { 'ar-EG': 'قاعة الملوك', 'en': 'Hall of Kings' },
+      name: { 'ar-EG': 'الجناح الفرعوني', 'en': 'Pharaonic Wing' },
       world: { w: 1200, h: 820 },
       exhibits: [
         {
@@ -103,6 +103,110 @@ window.MUSEUM_DATA = {
           },
           source: { label: 'Wikipedia: Khufu ship', url: 'https://en.wikipedia.org/wiki/Khufu_ship' },
           credit: { artist: 'Matthäus Wander', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:GEM_Khufus_Boat_front_2025.jpg' }
+        }
+      ]
+    },
+    {
+      id: 'roman',
+      name: { 'ar-EG': 'الجناح الروماني', 'en': 'Greco-Roman Wing' },
+      world: { w: 1200, h: 820 },
+      exhibits: [
+        {
+          id: 'pompey',
+          name: { 'ar-EG': 'عمود السواري', 'en': "Pompey's Pillar" },
+          period: { 'ar-EG': 'حوالي ٣٠٠ م', 'en': 'c. 300 AD' },
+          x: 300, side: 'top',
+          img: 'assets/img/egypt/pompey.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/pompey.ogg', 'en': 'assets/audio/egypt/en/pompey.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا عمود السواري، واقف في إسكندرية من حوالي ألف وستمية سنة. مع إن الناس بتسميني عمود بومبي، أنا أصلا اتعملت تكريما للإمبراطور الروماني دقلديانوس، حوالي سنة تلتمية بعد الميلاد. اتنحتت من كتلة واحدة من الجرانيت الأحمر جاية من أسوان، وكنت شايل فوقيا تمثال ضخم للإمبراطور لابس درعه. المكان اللي حواليا كان معبد السيرابيوم العظيم. الوقفة دي مش سهلة، بس أنا لسه واقف.',
+            'en': "I am Pompey's Pillar, standing in Alexandria for about seventeen hundred years. Despite my name, I was actually raised to honor the Roman emperor Diocletian, around the year three hundred AD. I was carved from a single block of red granite brought from Aswan, and on top of me once stood a huge statue of the emperor in his armor. The ground around me was the great temple of the Serapeum. Standing this long is not easy, but here I am."
+          },
+          source: { label: "Wikipedia: Pompey's Pillar", url: 'https://en.wikipedia.org/wiki/Pompey%27s_Pillar' },
+          credit: { artist: 'Hatem Moushir', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Pompey%27s_Pillar_(Archaeological_site_in_Alexandria_2017)_,_photo_by_Hatem_moushir_2.jpg' }
+        },
+        {
+          id: 'fayum',
+          name: { 'ar-EG': 'بورتريهات الفيوم', 'en': 'Fayum Mummy Portrait' },
+          period: { 'ar-EG': 'القرن ٢ م', 'en': '2nd century AD' },
+          x: 600, side: 'top',
+          img: 'assets/img/egypt/fayum.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/fayum.ogg', 'en': 'assets/audio/egypt/en/fayum.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'بص في عينيا كده. دي عيون حقيقية من ألفين سنة. أنا واحد من بورتريهات الفيوم، لوحة مرسومة على خشب اتحطت على وش المومياء في العصر الروماني. الفنان رسمني بالشمع الملون وهو بيحاول يجيب روح الوش اللي قدامه، مش مجرد شكل. إحنا أقدم بورتريهات واقعية لسه عايشة من العالم القديم. كل واحد فينا كان إنسان عاش وحب واتمنى يفتكروه.',
+            'en': 'Look into my eyes. These are real eyes from two thousand years ago. I am one of the Fayum mummy portraits, a painting on wood that was placed over the face of a mummy in Roman Egypt. The artist painted me with colored wax, trying to capture the spirit of the face in front of him, not just its shape. We are the oldest realistic portraits that survive from the ancient world. Each one of us was a person who lived, loved, and hoped to be remembered.'
+          },
+          source: { label: 'Wikipedia: Fayum mummy portraits', url: 'https://en.wikipedia.org/wiki/Fayum_mummy_portraits' },
+          credit: { artist: 'Jebulon', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Fayum_egyptian_funerary_portrait_1627_NAMAthens.jpg' }
+        },
+        {
+          id: 'catacombs',
+          name: { 'ar-EG': 'مقابر كوم الشقافة', 'en': 'Catacombs of Kom el Shoqafa' },
+          period: { 'ar-EG': 'القرن ٢ م', 'en': '2nd century AD' },
+          x: 900, side: 'top',
+          img: 'assets/img/egypt/catacombs.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/catacombs.ogg', 'en': 'assets/audio/egypt/en/catacombs.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أهلا بيك تحت الأرض. أنا مقابر كوم الشقافة في إسكندرية، ومتعتبر من عجايب الدنيا في العصور الوسطى. اتنحتت في الصخر تحت المدينة في القرن التاني بعد الميلاد، وبييجولي بالسلم الحلزوني اللي بيلف لف. جوايا هتلاقي خلطة مش هتشوفها في حتة تانية: تماثيل مصرية بلبس روماني، وأنوبيس واقف كأنه جندي روماني. ده زمان إسكندرية لما كانت عاصمة الدنيا، وكل الحضارات بتتقابل في شوارعها.',
+            'en': 'Welcome underground. I am the catacombs of Kom el Shoqafa in Alexandria, counted among the wonders of the Middle Ages. I was carved into the rock beneath the city in the second century AD, and you reach me down a spiral staircase that winds deep into the earth. Inside me you will find a mix you will not see anywhere else: Egyptian statues in Roman dress, and the god Anubis standing like a Roman soldier. That was Alexandria, when it was the capital of the world and civilizations met in its streets.'
+          },
+          source: { label: 'Wikipedia: Catacombs of Kom el Shoqafa', url: 'https://en.wikipedia.org/wiki/Catacombs_of_Kom_el_Shoqafa' },
+          credit: { artist: 'Following Hadrian', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Catacombs_of_Kom_El_Shoqafa,_Alexandria,_Egypt.jpg' }
+        }
+      ]
+    },
+    {
+      id: 'islamic',
+      name: { 'ar-EG': 'الجناح الإسلامي', 'en': 'Islamic Wing' },
+      world: { w: 1200, h: 820 },
+      exhibits: [
+        {
+          id: 'tulun',
+          name: { 'ar-EG': 'جامع أحمد بن طولون', 'en': 'Mosque of Ibn Tulun' },
+          period: { 'ar-EG': '٨٧٦ - ٨٧٩ م', 'en': '876-879 AD' },
+          x: 300, side: 'top',
+          img: 'assets/img/egypt/tulun.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/tulun.ogg', 'en': 'assets/audio/egypt/en/tulun.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا جامع أحمد بن طولون، أقدم جامع في مصر لسه واقف على حاله. اتبنيت بين سنة تمانمية وستة وسبعين وتمانمية وتسعة وسبعين ميلادية، يعني من أكتر من ألف ومية سنة. صاحبي أحمد بن طولون بناني على طراز جوامع سامراء في العراق، عشان كده مئذنتي الحلزونية شكلها غريب ومش مصري. تعالى اطلع معايا على السلم اللي بيلف من بره، ومن فوق هتشوف القاهرة كلها.',
+            'en': 'I am the Mosque of Ahmad ibn Tulun, the oldest mosque in Egypt still standing in its original form. I was built more than eleven and a half centuries ago, between 876 and 879 AD. My founder designed me in the style of the mosques of Samarra in Iraq, which is why my spiral minaret looks so unusual for Egypt. Come climb my outside staircase, and from the top you can see all of Cairo.'
+          },
+          source: { label: 'Wikipedia: Mosque of Ibn Tulun', url: 'https://en.wikipedia.org/wiki/Mosque_of_Ibn_Tulun' },
+          credit: { artist: 'Diego Delso', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Mosque_of_Ibn_Tulun,_Cairo,_Egypt9.jpg' }
+        },
+        {
+          id: 'azhar',
+          name: { 'ar-EG': 'الجامع الأزهر', 'en': 'Al-Azhar Mosque' },
+          period: { 'ar-EG': '٩٧٠ م', 'en': '970 AD' },
+          x: 600, side: 'top',
+          img: 'assets/img/egypt/azhar.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/azhar.ogg', 'en': 'assets/audio/egypt/en/azhar.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا الأزهر الشريف. الفاطميين بنوني سنة تسعمية وسبعين ميلادية، أول جامع في مدينة القاهرة اللي كانوا لسه بيبنوها، واسمي على فاطمة الزهراء. من فوق ألف سنة وأنا مدرسة وجامعة، الطلبة بييجولي من كل الدنيا يتعلموا، ولحد النهارده صوت العلم طالع من حوشي. القاهرة اتلقبت بمدينة الألف مئذنة، وأنا أول حكايتها.',
+            'en': 'I am Al-Azhar. The Fatimids built me in the year 970, the first mosque of the new city of Cairo, and my name honors Fatima az-Zahra. For more than a thousand years I have been a school and a university. Students come to me from everywhere to learn, and to this day the sound of learning fills my courtyard. Cairo became known as the city of a thousand minarets, and I am where its story began.'
+          },
+          source: { label: 'Wikipedia: Al-Azhar Mosque', url: 'https://en.wikipedia.org/wiki/Al-Azhar_Mosque' },
+          credit: { artist: 'CumaliOnal', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Architectural_views_and_courtyard_details_of_the_Al-Azhar_Mosque_in_Cairo_01.jpg' }
+        },
+        {
+          id: 'citadel',
+          name: { 'ar-EG': 'قلعة صلاح الدين', 'en': 'Cairo Citadel' },
+          period: { 'ar-EG': '١١٧٦ م', 'en': '1176 AD' },
+          x: 900, side: 'top',
+          img: 'assets/img/egypt/citadel.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/citadel.ogg', 'en': 'assets/audio/egypt/en/citadel.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا قلعة الجبل، قلعة صلاح الدين. السلطان صلاح الدين الأيوبي بدأ بنائي سنة ألف ومية وستة وسبعين عشان أحمي القاهرة من الصليبيين، ومن يومها وأنا قاعد على المقطم باصص على المدينة. فضلت بيت الحكومة في مصر حوالي سبعمية سنة. وجنبي مسجد محمد علي بمآذنه الطويلة اللي بقت علامة القاهرة في كل صورة. من سوري هتشوف أحلى منظر للقاهرة، وفي يوم صافي هتشوف الأهرامات.',
+            'en': "I am the Citadel of Cairo, the Citadel of Saladin. Sultan Salah al-Din began building me in the year 1176 to protect Cairo from the Crusaders, and ever since I sit on the Muqattam hill watching over the city. I was the seat of Egypt's government for about seven hundred years. Next to me stands the Mosque of Muhammad Ali, whose tall minarets became Cairo's signature in every picture. From my walls you get the finest view of Cairo, and on a clear day you can even see the pyramids."
+          },
+          source: { label: 'Wikipedia: Cairo Citadel', url: 'https://en.wikipedia.org/wiki/Cairo_Citadel' },
+          credit: { artist: 'Vyacheslav Argenberg', license: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Cairo,_Cairo_Citadel,_Muhammad_Ali_Mosque,_Egypt.jpg' }
         }
       ]
     }

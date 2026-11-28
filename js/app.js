@@ -12,10 +12,14 @@ var talkBtn = $('talkBtn'), dlg = $('dlg'), dlgImg = $('dlgImg'), dlgName = $('d
     langLabel = $('langLabel'), avatarLabel = $('avatarLabel'), avatarRow = $('avatarRow'),
     introHint = $('introHint'), museumList = $('museumList'),
     startBtn = $('startBtn'), aboutBtn = $('aboutBtn'), about = $('about'),
-    aboutTitle = $('aboutTitle'), aboutBody = $('aboutBody'), aboutClose = $('aboutClose');
+    aboutTitle = $('aboutTitle'), aboutBody = $('aboutBody'), aboutClose = $('aboutClose'),
+    homeBtn = $('homeBtn'), hallPrev = $('hallPrev'), hallNext = $('hallNext'),
+    museumLabel = $('museumLabel');
 
 var STRINGS = {
   'ar-EG': {
+    appTitle: 'المتاحف الافتراضية',
+    chooseMuseum: 'اختار المتحف:',
     sub: 'نسخة تجريبية · المعروضات بتتكلم بنفسها',
     langLabel: 'اختار لغتك:',
     avatarLabel: 'اختار شخصيتك:',
@@ -33,6 +37,8 @@ var STRINGS = {
     about3: 'المشروع معمول بحيث تنضاف قاعات وحضارات ولغات جديدة من ملفات بيانات منفصلة، من غير أي تعديل في المحرك.'
   },
   'en': {
+    appTitle: 'The Virtual Museums',
+    chooseMuseum: 'Choose a museum:',
     sub: 'Prototype · the exhibits speak for themselves',
     langLabel: 'Choose your language:',
     avatarLabel: 'Choose your explorer:',
@@ -68,7 +74,9 @@ var STR = STRINGS[LANG];
 
 function L(obj) { return obj[LANG] != null ? obj[LANG] : obj['ar-EG']; }
 
-var museum = null, hall = null, T = null;
+var museum = null, hall = null, T = null, hallIndex = 0, currentMuseumId = null;
+var G = ['𓋹', '𓂀', '𓆣', '𓅓', '𓊵', '𓏏', '𓇳', '𓈖'];
+var loopStarted = false;
 var WORLD = { w: 1200, h: 820 };
 var DPR = 1, cw = 0, ch = 0, scale = 1, offX = 0, offY = 0;
 var avatar = { x: 600, y: 410, r: 17, dx: 0, dy: -1, speed: 250 };
@@ -218,7 +226,56 @@ aboutBtn.addEventListener('click', function () { buildAbout(); about.classList.r
 aboutClose.addEventListener('click', function () { about.classList.add('hidden'); });
 startBtn.addEventListener('click', function () {
   started = true; intro.classList.add('hidden'); startBtn.blur();
+  homeBtn.classList.remove('hidden');
+  updateHallNav();
 });
+homeBtn.addEventListener('click', goHome);
+hallPrev.addEventListener('click', function () { setHall(hallIndex - 1); });
+hallNext.addEventListener('click', function () { setHall(hallIndex + 1); });
+
+/* ---------- التنقل بين القاعات والمتاحف ---------- */
+function updateHallNav() {
+  if (!started || !museum || museum.halls.length < 2) {
+    hallPrev.classList.add('hidden');
+    hallNext.classList.add('hidden');
+    return;
+  }
+  var prev = museum.halls[hallIndex - 1], next = museum.halls[hallIndex + 1];
+  if (prev) {
+    hallPrev.textContent = '‹ ' + L(prev.name);
+    hallPrev.classList.remove('hidden');
+  } else hallPrev.classList.add('hidden');
+  if (next) {
+    hallNext.textContent = L(next.name) + ' ›';
+    hallNext.classList.remove('hidden');
+  } else hallNext.classList.add('hidden');
+}
+
+function setHall(i) {
+  if (!museum || i < 0 || i >= museum.halls.length || i === hallIndex && hall) return;
+  stopSpeech();
+  if (dlgOpen) closeDialogue();
+  hallIndex = i;
+  hall = museum.halls[i];
+  WORLD = hall.world;
+  G = (hall.glyphs && hall.glyphs.length) ? hall.glyphs : G;
+  avatar.x = WORLD.w / 2; avatar.y = 410;
+  near = null;
+  buildExhibits();
+  updateHallNav();
+}
+
+function goHome() {
+  stopSpeech();
+  if (dlgOpen) closeDialogue();
+  started = false;
+  homeBtn.classList.add('hidden');
+  hallPrev.classList.add('hidden');
+  hallNext.classList.add('hidden');
+  intro.classList.remove('hidden');
+  buildMuseumChooser();
+  applyStrings();
+}
 
 /* ---------- التحديث ---------- */
 function update(dt) {
@@ -284,7 +341,7 @@ function drawExhibit(ex, idx) {
   ctx.strokeStyle = T.accent; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = 'rgba(240,217,135,.55)';
   ctx.font = '22px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'ltr';
-  ctx.fillText(GLYPHS[idx % GLYPHS.length], pd.x + pd.w / 2, pd.y + pd.h / 2 + 1);
+  ctx.fillText(G[idx % G.length], pd.x + pd.w / 2, pd.y + pd.h / 2 + 1);
   if (near === ex) {
     var pulse = 26 + 6 * Math.sin(tG * 4);
     ctx.beginPath();
@@ -346,8 +403,8 @@ function render() {
   for (var i = 0; i < 12; i++) {
     var gxp = 60 + i * 98;
     if (Math.abs(gxp - WORLD.w / 2) < 240) continue;
-    ctx.fillText(GLYPHS[i % GLYPHS.length], gxp, 20);
-    ctx.fillText(GLYPHS[(i + 3) % GLYPHS.length], gxp, WORLD.h - 20);
+    ctx.fillText(G[i % G.length], gxp, 20);
+    ctx.fillText(G[(i + 3) % G.length], gxp, WORLD.h - 20);
   }
   ctx.fillStyle = '#f0d987';
   ctx.font = '800 26px Cairo, Tahoma, sans-serif';
@@ -386,22 +443,30 @@ function buildAbout() {
   aboutBody.appendChild(p1);
   var h = document.createElement('h3'); h.textContent = STR.aboutSources;
   aboutBody.appendChild(h);
-  var ul = document.createElement('ul');
-  exhibits.forEach(function (ex) {
-    var li = document.createElement('li');
-    var a1 = document.createElement('a');
-    a1.href = ex.data.source.url; a1.target = '_blank'; a1.rel = 'noopener';
-    a1.textContent = L(ex.data.name) + ' (' + STR.infoSrc + ')';
-    var c = ex.data.credit;
-    var a2 = document.createElement('a');
-    a2.href = c.url; a2.target = '_blank'; a2.rel = 'noopener';
-    a2.textContent = STR.photo + c.artist + ' · ' + c.license;
-    li.appendChild(a1);
-    li.appendChild(document.createTextNode(' · '));
-    li.appendChild(a2);
-    ul.appendChild(li);
+  museum.halls.forEach(function (hl) {
+    if (museum.halls.length > 1) {
+      var hh = document.createElement('h3');
+      hh.textContent = '🏛️ ' + L(hl.name);
+      hh.style.margin = '10px 0 4px';
+      aboutBody.appendChild(hh);
+    }
+    var ul = document.createElement('ul');
+    hl.exhibits.forEach(function (e) {
+      var li = document.createElement('li');
+      var a1 = document.createElement('a');
+      a1.href = e.source.url; a1.target = '_blank'; a1.rel = 'noopener';
+      a1.textContent = L(e.name) + ' (' + STR.infoSrc + ')';
+      var c = e.credit;
+      var a2 = document.createElement('a');
+      a2.href = c.url; a2.target = '_blank'; a2.rel = 'noopener';
+      a2.textContent = STR.photo + c.artist + ' · ' + c.license;
+      li.appendChild(a1);
+      li.appendChild(document.createTextNode(' · '));
+      li.appendChild(a2);
+      ul.appendChild(li);
+    });
+    aboutBody.appendChild(ul);
   });
-  aboutBody.appendChild(ul);
   var p2 = document.createElement('p');
   p2.textContent = STR.about2;
   aboutBody.appendChild(p2);
@@ -415,7 +480,10 @@ function applyStrings() {
   STR = STRINGS[LANG];
   document.documentElement.lang = LANG === 'en' ? 'en' : 'ar';
   document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
-  if (museum) introTitle.textContent = L(museum.name);
+  introTitle.textContent = museum ? L(museum.name) : STR.appTitle;
+  museumLabel.textContent = STR.chooseMuseum;
+  if (!started) buildMuseumChooser();
+  updateHallNav();
   introSub.textContent = STR.sub;
   langLabel.textContent = STR.langLabel;
   avatarLabel.textContent = STR.avatarLabel;
@@ -452,8 +520,7 @@ function buildAvatarRow() {
 }
 
 /* ---------- التشغيل ---------- */
-function start(m) {
-  museum = m; T = m.theme; hall = m.halls[0]; WORLD = hall.world;
+function buildExhibits() {
   exhibits = hall.exhibits.map(function (e) {
     var top = e.side === 'top';
     var img = new Image(); img.src = e.img;
@@ -466,40 +533,76 @@ function start(m) {
       side: e.side
     };
   });
+}
+
+function start(m, id) {
+  museum = m; T = m.theme; currentMuseumId = id || m.id;
+  hallIndex = 0; hall = m.halls[0]; WORLD = hall.world;
+  G = (hall.glyphs && hall.glyphs.length) ? hall.glyphs : GLYPHS;
+  avatar.x = WORLD.w / 2; avatar.y = 410;
+  buildExhibits();
   buildAvatarRow();
   applyStrings();
   buildAbout();
   resize();
-  requestAnimationFrame(loop);
+  if (!loopStarted) { loopStarted = true; requestAnimationFrame(loop); }
 }
 
 function loadMuseum(entry) {
+  if (entry.data) { start(entry.data, entry.id); return; }
   var s = document.createElement('script');
   s.src = entry.file;
-  s.onload = function () { start(window.MUSEUM_DATA); };
+  s.onload = function () {
+    entry.data = window.MUSEUM_DATA;
+    start(window.MUSEUM_DATA, entry.id);
+  };
   document.body.appendChild(s);
+}
+
+function buildMuseumChooser() {
+  var manifest = window.MUSEUM_MANIFEST;
+  museumList.innerHTML = '';
+  if (!manifest || manifest.museums.length < 2) {
+    museumLabel.classList.add('hidden');
+    return;
+  }
+  museumLabel.classList.remove('hidden');
+  manifest.museums.forEach(function (entry) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pickBtn';
+    if (entry.id === currentMuseumId) b.classList.add('sel');
+    b.textContent = L(entry.name);
+    b.addEventListener('click', function () {
+      var btns = museumList.querySelectorAll('.pickBtn');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove('sel');
+      b.classList.add('sel');
+      loadMuseum(entry);
+    });
+    museumList.appendChild(b);
+  });
 }
 
 (function boot() {
   var manifest = window.MUSEUM_MANIFEST;
+  buildAvatarRow();
+  applyStrings();
   if (!manifest || !manifest.museums || !manifest.museums.length) return;
   if (manifest.museums.length === 1) {
     loadMuseum(manifest.museums[0]);
   } else {
-    manifest.museums.forEach(function (entry) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = entry.name;
-      b.addEventListener('click', function () {
-        museumList.innerHTML = '';
-        loadMuseum(entry);
-      });
-      museumList.appendChild(b);
-    });
+    buildMuseumChooser();
+    var def = manifest.museums.filter(function (e) { return e.id === manifest.defaultMuseum; })[0] || manifest.museums[0];
+    loadMuseum(def);
   }
 })();
 
 window.__museum = {
   start: function () { startBtn.click(); },
+  setHall: setHall,
+  hallId: function () { return hall ? hall.id : null; },
+  hallCount: function () { return museum ? museum.halls.length : 0; },
+  goHome: goHome,
+  museumId: function () { return currentMuseumId; },
   teleport: function (x, y) { avatar.x = x; avatar.y = y; },
   nearId: function () { return near ? near.data.id : null; },
   open: function (id) {

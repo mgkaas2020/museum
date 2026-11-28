@@ -53,3 +53,13 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#151210;font
 #aboutBody{text-align:start;font-size:15px;line-height:2;color:#e6d9b4}
 #aboutBody h3{color:#f0d987;font-size:17px;margin:14px 0 4px}
 #aboutBody ul{margin:4px 0;padding-inline-start:22px}
+
+#homeBtn{position:fixed;top:12px;inset-inline-end:12px;z-index:5;background:rgba(30,24,16,.75);color:#e8d9ac;border:2px solid #8a6d3b;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+.hallNav{
+  position:fixed;top:50%;transform:translateY(-50%);z-index:5;
+  background:rgba(30,24,16,.85);color:#f0d987;border:2px solid #c9a227;border-radius:12px;
+  padding:12px 14px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;max-width:34vw;line-height:1.5;
+}
+#hallPrev{inset-inline-start:8px}
+#hallNext{inset-inline-end:8px}
+.hallNav:active{transform:translateY(-50%) scale(.95)}
