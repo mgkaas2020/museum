@@ -490,6 +490,7 @@ function buildAbout() {
   var p1 = document.createElement('p');
   p1.textContent = STR.about1;
   aboutBody.appendChild(p1);
+  buildPwa();
   var h = document.createElement('h3'); h.textContent = STR.aboutSources;
   aboutBody.appendChild(h);
   museum.halls.forEach(function (hl) {
@@ -522,6 +523,56 @@ function buildAbout() {
   var p3 = document.createElement('p');
   p3.textContent = STR.about3;
   aboutBody.appendChild(p3);
+}
+
+
+/* ---------- تطبيق قابل للتثبيت (PWA) وحفظ للعمل بدون إنترنت ---------- */
+var PWA_STR = {
+  'ar-EG': { h: 'التطبيق', install: 'ثبّت التطبيق على الموبايل', ios: 'على iPhone: افتح الموقع في Safari، اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".', offline: 'احفظ المتحف للعمل بدون إنترنت', saving: 'جاري الحفظ… ', done: 'اتحفظ. المتحف شغال بدون إنترنت بهذه اللغة.', fail: 'تعذّر الحفظ. جرّب تاني مع اتصال إنترنت.', note: 'بيحمّل صوت اللغة الحالية فقط.', unsup: 'المتصفح ده مش بيدعم الحفظ بدون إنترنت.' },
+  'en': { h: 'App', install: 'Install the app', ios: 'On iPhone: open the site in Safari, tap Share, then "Add to Home Screen".', offline: 'Save the museum for offline use', saving: 'Saving… ', done: 'Saved. The museum now works offline in this language.', fail: 'Could not save. Try again with an internet connection.', note: 'Downloads the audio for the current language only.', unsup: 'This browser does not support offline saving.' },
+  'fr': { h: 'Application', install: "Installer l'application", ios: 'Sur iPhone : ouvrez le site dans Safari, touchez Partager, puis « Sur l\'écran d\'accueil ».', offline: 'Enregistrer le musée hors ligne', saving: 'Enregistrement… ', done: 'Enregistré. Le musée fonctionne hors ligne dans cette langue.', fail: "Échec de l'enregistrement. Réessayez avec une connexion.", note: "Télécharge l'audio de la langue actuelle uniquement.", unsup: "Ce navigateur ne permet pas l'enregistrement hors ligne." },
+  'es': { h: 'Aplicación', install: 'Instalar la aplicación', ios: 'En iPhone: abre el sitio en Safari, toca Compartir y luego «Añadir a pantalla de inicio».', offline: 'Guardar el museo sin conexión', saving: 'Guardando… ', done: 'Guardado. El museo funciona sin conexión en este idioma.', fail: 'No se pudo guardar. Inténtalo con conexión a internet.', note: 'Descarga solo el audio del idioma actual.', unsup: 'Este navegador no permite guardar sin conexión.' }
+};
+var deferredInstall = null;
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; });
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+function buildPwa() {
+  var T = PWA_STR[LANG] || PWA_STR.en;
+  var h = document.createElement('h3'); h.textContent = T.h; h.style.margin = '14px 0 6px';
+  aboutBody.appendChild(h);
+  var standalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (!standalone) {
+    if (deferredInstall) {
+      var ib = document.createElement('button'); ib.type = 'button'; ib.className = 'pickBtn'; ib.textContent = T.install;
+      ib.addEventListener('click', function () { deferredInstall.prompt(); deferredInstall = null; ib.remove(); });
+      aboutBody.appendChild(ib);
+    } else if (isIOS) {
+      var ip = document.createElement('p'); ip.textContent = T.ios; aboutBody.appendChild(ip);
+    }
+  }
+  if (!('caches' in window) || !navigator.serviceWorker) { var u = document.createElement('p'); u.textContent = T.unsup; aboutBody.appendChild(u); return; }
+  var ob = document.createElement('button'); ob.type = 'button'; ob.className = 'pickBtn'; ob.textContent = T.offline;
+  var msg = document.createElement('p'); msg.textContent = T.note;
+  ob.addEventListener('click', function () {
+    var urls = ['data/museums/' + museum.id + '.js'];
+    museum.halls.forEach(function (hl) { hl.exhibits.forEach(function (e) {
+      if (e.img) urls.push(e.img);
+      if (e.audio && e.audio[LANG]) urls.push(e.audio[LANG]);
+    }); });
+    ob.disabled = true; var n = 0;
+    caches.open('vm-media-v1').then(function (c) {
+      return urls.reduce(function (chain, u) {
+        return chain.then(function () {
+          return c.match(u).then(function (hit) { if (hit) return; return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return c.put(u, r); }); });
+        }).then(function () { n++; msg.textContent = T.saving + n + '/' + urls.length; });
+      }, Promise.resolve());
+    }).then(function () { msg.textContent = T.done; ob.disabled = false; })
+      .catch(function () { msg.textContent = T.fail; ob.disabled = false; });
+  });
+  aboutBody.appendChild(ob); aboutBody.appendChild(msg);
 }
 
 /* ---------- شاشة البداية ---------- */
