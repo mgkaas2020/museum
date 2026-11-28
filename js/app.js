@@ -92,6 +92,7 @@ function resize() {
   DPR = Math.min(2, window.devicePixelRatio || 1);
   cw = window.innerWidth; ch = window.innerHeight;
   canvas.width = cw * DPR; canvas.height = ch * DPR;
+  if (started) updateHallNav();
 }
 window.addEventListener('resize', resize);
 
@@ -241,12 +242,15 @@ function updateHallNav() {
     return;
   }
   var prev = museum.halls[hallIndex - 1], next = museum.halls[hallIndex + 1];
+  var narrow = window.innerWidth < 620;
   if (prev) {
-    hallPrev.textContent = '‹ ' + L(prev.name);
+    hallPrev.textContent = narrow ? '‹' : '‹ ' + L(prev.name);
+    hallPrev.title = L(prev.name);
     hallPrev.classList.remove('hidden');
   } else hallPrev.classList.add('hidden');
   if (next) {
-    hallNext.textContent = L(next.name) + ' ›';
+    hallNext.textContent = narrow ? '›' : L(next.name) + ' ›';
+    hallNext.title = L(next.name);
     hallNext.classList.remove('hidden');
   } else hallNext.classList.add('hidden');
 }

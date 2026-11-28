@@ -107,6 +107,134 @@ window.MUSEUM_DATA = {
       ]
     },
     {
+      id: 'luxor',
+      name: { 'ar-EG': 'جناح الأقصر', 'en': 'Luxor Wing' },
+      world: { w: 1200, h: 820 },
+      exhibits: [
+        {
+          id: 'karnak',
+          name: { 'ar-EG': 'معابد الكرنك', 'en': 'Karnak Temple Complex' },
+          period: { 'ar-EG': 'من المملكة الوسطى للعصر البطلمي · من حوالي ١٩٧١ ق.م', 'en': 'Middle Kingdom to Ptolemaic · from c. 1971 BC' },
+          x: 170, side: 'top',
+          img: 'assets/img/egypt/karnak.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/karnak.ogg', 'en': 'assets/audio/egypt/en/karnak.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا الكرنك، واسمي القديم إيبت إيسوت، يعني المكان اللي اختاره الإله. ابتديت أتبني في عهد الملك سنوسرت الأول، حوالي سنة ألف وتسعمية وواحد وسبعين قبل الميلاد، وملوك مصر فضلوا يزيدوا فيا أكتر من ألفين سنة، لحد العصر البطلمي. أنا مش معبد واحد، أنا مدينة كاملة جواها معابد وصروح وقاعات. أكبر حاجة فيا قاعة الأعمدة الكبرى، خمس تلاف متر مربع، وفيها مية وأربعة وتلاتين عمود، منهم اتناشر عمود طولهم واحد وعشرين متر. امشي بينهم كده، وحسّ إنك نملة وسط جبال من الحجر.',
+            'en': "I am Karnak. My ancient name was Ipet-isut, the place the god chose. I began to rise in the reign of King Senusret I, around 1971 BC, and the kings of Egypt kept adding to me for more than two thousand years, down to the Ptolemaic age. I am not one temple; I am a whole city of temples, gateways and halls. My greatest room is the Great Hypostyle Hall, five thousand square meters holding one hundred and thirty-four columns, twelve of them twenty-one meters tall. Walk between them, and feel like an ant among mountains of stone."
+          },
+          source: { label: 'Wikipedia: Karnak', url: 'https://en.wikipedia.org/wiki/Karnak' },
+          credit: { artist: 'Tsyganov Sergey', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Karnak_Temple_Great_Hypostyle_Hall_2014.jpg' }
+        },
+        {
+          id: 'luxortemple',
+          name: { 'ar-EG': 'معبد الأقصر', 'en': 'Luxor Temple' },
+          period: { 'ar-EG': 'الأسرة ١٨ · حوالي ١٤٠٠ ق.م', 'en': '18th Dynasty · c. 1400 BC' },
+          x: 460, side: 'top',
+          img: 'assets/img/egypt/luxor.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/luxortemple.ogg', 'en': 'assets/audio/egypt/en/luxortemple.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا معبد الأقصر، واسمي القديم إيبت ريسيت، يعني الجنوبية. اتبنيت حوالي سنة ألف وأربعمية قبل الميلاد، وأنا مش زي باقي معابد طيبة: أنا معبد تجديد الملكية، المكان اللي الملك بيتولد فيه من جديد. أمنحتب التالت بنى قلبي، وتوت عنخ آمون ورمسيس التاني زودوا فيا. قدامي وقفت مسلتين توأم، واحدة سافرت لباريس في تلاتينيات القرن التسعتاشر وبقت في ميدان الكونكورد، والتانية لسه واقفة مكانها. وجوايا في حوشي جامع أبو الحجاج، الناس بتصلي فيه من أكتر من ألف سنة، وجدراني شايلة تلات تلاف سنة.',
+            'en': "I am Luxor Temple, known in ancient Egyptian as ipet resyt, the southern sanctuary. I was built around 1400 BC, and I am not like the other temples of Thebes: I am the temple of the renewal of kingship, the place where a king is born again. Amenhotep III built my heart, and Tutankhamun and Ramesses II added to me. Two twin obelisks stood at my gate; one traveled to Paris in the 1830s and now stands in the Place de la Concorde, the other still stands here. And inside my court is the mosque of Abu Haggag, where people have prayed for over a thousand years, within walls three thousand years old."
+          },
+          source: { label: 'Wikipedia: Luxor Temple', url: 'https://en.wikipedia.org/wiki/Luxor_Temple' },
+          credit: { artist: 'Diego Delso', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Templo_de_Luxor,_Luxor,_Egipto,_2022-04-01,_DD_02.jpg' }
+        },
+        {
+          id: 'hatshepsut',
+          name: { 'ar-EG': 'معبد حتشبسوت', 'en': 'Temple of Hatshepsut' },
+          period: { 'ar-EG': 'الأسرة ١٨ · القرن ١٥ ق.م', 'en': '18th Dynasty · 15th century BC' },
+          x: 750, side: 'top',
+          img: 'assets/img/egypt/hatshepsut.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/hatshepsut.ogg', 'en': 'assets/audio/egypt/en/hatshepsut.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا معبد حتشبسوت في الدير البحري، وأنا تحفة معمارية مش ليها مثيل. الملكة حتشبسوت بنتني في القرن الخمستاشر قبل الميلاد، والمهندس اللي بيتنسب ليها هو سنموت. تلات شرفات ضخمة طالعة من الصحرا لحد ما تدخل في الجبل نفسه، كأن الجبل جزء مني. على حويطاني المحفورة حكاية رحلتها التجارية لأرض بونت، وحكاية ميلادها الإلهي اللي استخدمتها عشان تقنع الناس إنها ملك شرعي. ومقبرتها جوايا في الجبل. أنا مش مبنى واقف، أنا الملكة وهي بتتكلم بالحجر.',
+            'en': "I am the temple of Hatshepsut at Deir el-Bahari, and I have no equal. Queen Hatshepsut built me in the fifteenth century BC, and the architect credited with me is Senenmut. Three massive terraces rise out of the desert until they enter the cliff itself, as if the mountain were part of me. On my carved walls is the story of her trading voyage to the land of Punt, and the story of her divine birth, which she used to prove she had the right to the throne. Her tomb lies inside me, in the rock. I am not a building standing still; I am a queen speaking in stone."
+          },
+          source: { label: 'Wikipedia: Mortuary temple of Hatshepsut', url: 'https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut' },
+          credit: { artist: 'Diego Delso', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Templo_funerario_de_Hatshepsut,_Valle_de_las_Reyes,_Luxor,_Egipto,_2022-04-03,_DD_118.jpg' }
+        },
+        {
+          id: 'ramesseum',
+          name: { 'ar-EG': 'الرمسيوم', 'en': 'The Ramesseum' },
+          period: { 'ar-EG': 'الأسرة ١٩ · حوالي ١٢٥٠ ق.م', 'en': '19th Dynasty · c. 1250 BC' },
+          x: 1040, side: 'top',
+          img: 'assets/img/egypt/ramesseum.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/ramesseum.ogg', 'en': 'assets/audio/egypt/en/ramesseum.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا الرمسيوم، معبد رمسيس التاني التذكاري، وتاني أكبر معبد في مصر، مساحتي حوالي عشرة هكتارات. بنيتني عشان أخلّد اسم الملك مليون سنة، وجوايا كان فيه تمثال ليه طوله تسعتاشر متر، اتلقي على الأرض ومتكسّر. التمثال ده هو اللي وقف قدامه الشاعر الإنجليزي شيلي وكتب قصيدته عوزيمندياس، عن الملك اللي فاكر إن أعماله هتعيش للأبد. تعالى بص على وشّه المتكسّر: أنا أكبر دليل إن الحجر بيعيش أكتر من الأسماء.',
+            'en': "I am the Ramesseum, the memorial temple of Ramesses II, and the second largest temple in Egypt, covering about ten hectares. I was built to keep the name of the king alive for millions of years, and inside me stood a statue of him nineteen meters tall, now fallen and broken on the ground. That statue is the one that stood before the English poet Shelley when he wrote Ozymandias, about a king who believed his works would last forever. Look at his shattered face: I am the clearest proof that stone outlives names."
+          },
+          source: { label: 'Wikipedia: Ramesseum', url: 'https://en.wikipedia.org/wiki/Ramesseum' },
+          credit: { artist: 'Marc Ryckaert', license: 'CC BY 3.0', url: 'https://commons.wikimedia.org/wiki/File:Luxor_Ramesseum_R02.jpg' }
+        },
+        {
+          id: 'habu',
+          name: { 'ar-EG': 'مدينة هابو', 'en': 'Medinet Habu' },
+          period: { 'ar-EG': 'الأسرة ٢٠ · عهد رمسيس الثالث', 'en': '20th Dynasty · reign of Ramesses III' },
+          x: 170, side: 'bottom',
+          img: 'assets/img/egypt/habu.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/habu.ogg', 'en': 'assets/audio/egypt/en/habu.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا مدينة هابو، معبد رمسيس الثالث، وأنا أحسن معبد محفوظ في البر الغربي كله. اتبنيت في القرن الاتناشر قبل الميلاد، وطولي مية وخمسين متر. على حويطاني محفورة معارك رمسيس التالت ضد شعوب البحر، اللي جم من البحر المتوسط وهجموا على مصر، وهو انتصر عليهم وسجّل الحكاية بالصور. وبوابتي اللي شكلها حصن عسكري كانت بتحميني من أي حد. وبعد آلاف السنين، القبط بنوا مدينتهم جوايا وسمّوها جيمي، وعاشوا في حوشي. أنا معبد، وحصن، ومدينة، في نفس المكان.',
+            'en': "I am Medinet Habu, the temple of Ramesses III, and the best preserved temple on the whole west bank. I was built in the twelfth century BC, and I am one hundred and fifty meters long. On my walls are carved the wars of Ramesses III against the Sea Peoples, who came from the Mediterranean and attacked Egypt; he defeated them and recorded the story in pictures. My gateway, built like a fortress, once guarded me from anyone. And after thousands of years, Coptic Christians built their town inside me and called it Jeme, and lived within my courts. I am a temple, a fortress and a town, all in one place."
+          },
+          source: { label: 'Wikipedia: Medinet Habu', url: 'https://en.wikipedia.org/wiki/Medinet_Habu' },
+          credit: { artist: 'Vyacheslav Argenberg', license: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Thebes,_Medinet_Habu,_Egypt,_Temple_of_Ramesses_III,_First_Pylon.jpg' }
+        },
+        {
+          id: 'memnon',
+          name: { 'ar-EG': 'تمثالا ممنون', 'en': 'Colossi of Memnon' },
+          period: { 'ar-EG': 'الأسرة ١٨ · حوالي ١٣٥٠ ق.م', 'en': '18th Dynasty · c. 1350 BC' },
+          x: 460, side: 'bottom',
+          img: 'assets/img/egypt/memnon.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/memnon.ogg', 'en': 'assets/audio/egypt/en/memnon.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا التمثال الشمالي من الاتنين اللي الناس بتسميهم كلوسي ممنون، بس أنا مش ممنون، أنا أمنحتب التالت. اتنحتت من حجر الكوارتزيت حوالي سنة ألف وتلاتمية وخمسين قبل الميلاد، طولي تمنتاشر متر، ووزني حوالي سبعمية وعشرين طن. وقفت قدام أكبر معبد في طيبة، المعبد ضاع وبقيت أنا. زلزال سنة سبعة وعشرين قبل الميلاد شرّخني، وبعد كده الزوار اليونانيين والرومان سمعوا صوت طالع مني وقت الفجر، وافتكروا إنه ممنون ابن إلهة الفجر بينادي أمه، وسابوا عليا مية وسبع كتابات باليوناني واللاتيني. أنا شاهد على مدينة كاملة اختفت.',
+            'en': "I am the northern one of the two statues people call the Colossi of Memnon, but I am not Memnon; I am Amenhotep III. I was carved from quartzite around 1350 BC. I am eighteen meters tall and weigh about seven hundred and twenty tons. I once stood before the largest temple in Thebes; the temple is gone, and I remain. The earthquake of 27 BC cracked me, and afterwards Greek and Roman visitors heard a sound coming from me at dawn. They thought it was Memnon, son of the goddess of dawn, calling his mother, and they carved one hundred and seven inscriptions on me in Greek and Latin. I am a witness to a whole city that vanished."
+          },
+          source: { label: 'Wikipedia: Colossi of Memnon', url: 'https://en.wikipedia.org/wiki/Colossi_of_Memnon' },
+          credit: { artist: 'Diego Delso', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Colosos_de_Memn%C3%B3n,_Luxor,_Egipto,_2022-04-03,_DD_132.jpg' }
+        },
+        {
+          id: 'seti',
+          name: { 'ar-EG': 'معبد سيتي الأول', 'en': 'Temple of Seti I, Qurna' },
+          period: { 'ar-EG': 'الأسرة ١٩ · القرن ١٣ ق.م', 'en': '19th Dynasty · 13th century BC' },
+          x: 750, side: 'bottom',
+          img: 'assets/img/egypt/seti.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/seti.ogg', 'en': 'assets/audio/egypt/en/seti.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا معبد سيتي الأول في القرنة، على البر الغربي للأقصر. سيتي الأول، أبو رمسيس التاني، بدأ يبنيّني في آخر عهده، وولاده كمّلوني بعده. أنا واقف على طريق احتفال الوادي الجميل، العيد اللي كان المصريين بيخرجوا فيه بمركب آمون من الكرنك، ويعدّوا النيل، ويزوروا معابد الموتى كل سنة. جوايا حجرات مليانة نقوش وقرابين، وبابي بيحكي عن ملك حكم مصر في وقت كانت فيه أقوى إمبراطورية في الدنيا. أنا هادي، بعيد عن الزحمة، بس اللي يدخل فيا بيلاقي مصر كلها محفورة على حويطاني.',
+            'en': "I am the temple of Seti I at Qurna, on the west bank of Luxor. Seti I, the father of Ramesses II, began building me at the end of his reign, and his son completed me after him. I stand on the route of the Beautiful Festival of the Valley, the feast when Egyptians carried the barque of Amun out of Karnak, crossed the Nile, and visited the temples of the dead every year. Inside me are chambers full of carvings and offerings, and my gate tells of a king who ruled Egypt when it was the strongest empire in the world. I am quiet, away from the crowds, but whoever enters finds all of Egypt carved on my walls."
+          },
+          source: { label: 'Wikipedia: Mortuary Temple of Seti I', url: 'https://en.wikipedia.org/wiki/Mortuary_Temple_of_Seti_I' },
+          credit: { artist: 'Zanaq', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Seti_I_Temple_at_Qurna.jpg' }
+        },
+        {
+          id: 'valley',
+          name: { 'ar-EG': 'وادي الملوك والملكات', 'en': 'Valley of the Kings and Queens' },
+          period: { 'ar-EG': 'الأسرة ١٨ - ٢٠ · المملكة الحديثة', 'en': '18th-20th Dynasty · New Kingdom' },
+          x: 1040, side: 'bottom',
+          img: 'assets/img/egypt/valley.jpg',
+          audio: { 'ar-EG': 'assets/audio/egypt/ar/valley.ogg', 'en': 'assets/audio/egypt/en/valley.ogg' },
+          eraVideo: null,
+          text: {
+            'ar-EG': 'أنا وادي الملوك، واسمي القديم بوابة الملوك. لمدة خمسمية سنة، من الأسرة التمنتاشر للأسرة العشرين، ملوك مصر اتحفروا قبورهم جوايا في الصخر، بعيد عن العيون. جوايا خمسة وستين مقبرة، من حفرة صغيرة لمقبرة فيها أكتر من مية حجرة لأولاد رمسيس التاني. وأشهر لحظة في تاريخي كانت سنة ألف وتسعمية واتنين وعشرين، لما هوارد كارتر لقى مقبرة توت عنخ آمون، ودخل النور على دهب ما شافهوش حد قبل كده بتلات تلاف سنة. وجنبي وادي الملكات، اللي دفنوا فيه الملكات والأمراء. أنا مش مكان، أنا بوابة لعالم تاني.',
+            'en': "I am the Valley of the Kings, and my ancient name was the Gate of the Kings. For five hundred years, from the Eighteenth to the Twentieth Dynasty, the kings of Egypt carved their tombs into my rock, away from every eye. Inside me are sixty-five tombs, from a simple pit to one with more than a hundred chambers for the sons of Ramesses II. My most famous moment came in 1922, when Howard Carter found the tomb of Tutankhamun, and light fell on gold no one had seen for three thousand years. Beside me is the Valley of the Queens, where queens and princes were buried. I am not a place; I am a gate to another world."
+          },
+          source: { label: 'Wikipedia: Valley of the Kings', url: 'https://en.wikipedia.org/wiki/Valley_of_the_Kings' },
+          credit: { artist: 'Vyacheslav Argenberg', license: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Thebes,_Luxor,_Egypt,_Valley_of_the_Kings_from_above.jpg' }
+        }
+      ]
+    }
+,
+    {
       id: 'roman',
       name: { 'ar-EG': 'الجناح الروماني', 'en': 'Greco-Roman Wing' },
       world: { w: 1200, h: 820 },
