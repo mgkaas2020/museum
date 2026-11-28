@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>المتحف الافتراضي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="game"><canvas id="gameCanvas"></canvas></div>
+<button id="talkBtn" type="button" class="hidden"></button>
+<button id="aboutBtn" type="button" title="About">ℹ️</button>
+
+<div id="intro" class="overlay">
+  <div class="card">
+    <div class="scarab">𓂀</div>
+    <h1 id="introTitle">المتحف الافتراضي</h1>
+    <p class="sub" id="introSub"></p>
+    <div id="museumList"></div>
+    <p class="pickLabel" id="langLabel"></p>
+    <div class="pickRow">
+      <button id="lang-ar-EG" type="button" class="pickBtn">العربية (مصري)</button>
+      <button id="lang-en" type="button" class="pickBtn">English</button>
+    </div>
+    <p class="pickLabel" id="avatarLabel"></p>
+    <div class="pickRow" id="avatarRow"></div>
+    <p class="hint" id="introHint"></p>
+    <button id="startBtn" type="button"></button>
+  </div>
+</div>
+
+<div id="dlg" class="overlay hidden">
+  <div class="card dlgCard">
+    <button id="dlgClose" type="button" class="x">✕</button>
+    <div class="dlgImgWrap"><img id="dlgImg" alt=""></div>
+    <h2 id="dlgName"></h2>
+    <div id="dlgPeriod"></div>
+    <p id="dlgText"></p>
+    <div class="dlgRow">
+      <button id="dlgReplay" type="button"></button>
+      <a id="dlgSrc" href="#" target="_blank" rel="noopener"></a>
+    </div>
+    <div id="dlgCredit"></div>
+  </div>
+</div>
+
+<div id="about" class="overlay hidden">
+  <div class="card">
+    <button id="aboutClose" type="button" class="x">✕</button>
+    <h2 id="aboutTitle"></h2>
+    <div id="aboutBody"></div>
+  </div>
+</div>
+
+<script src="data/index.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
