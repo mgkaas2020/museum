@@ -1,3 +1,8 @@
+/* Cairo font, SIL Open Font License 1.1, self-hosted so the app works offline from first load. */
+@font-face{font-family:'Cairo';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/cairo-400.ttf) format('truetype')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/cairo-600.ttf) format('truetype')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/fonts/cairo-700.ttf) format('truetype')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/fonts/cairo-800.ttf) format('truetype')}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#151210;font-family:'Cairo',Tahoma,Arial,sans-serif}
 #game{position:fixed;inset:0}

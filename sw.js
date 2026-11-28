@@ -1,10 +1,11 @@
 /* Service worker: core files are cached on install, everything else on first use.
    Audio is never pre-downloaded; each clip is cached when it is played or when the
    visitor taps "Save for offline" for one language. */
-var CORE = 'vm-core-v1';
+var CORE = 'vm-core-v2';
 var MEDIA = 'vm-media-v1';
 var CORE_FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'data/index.js',
-  'data/museums/egypt.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+  'data/museums/egypt.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
+  'assets/fonts/cairo-400.ttf', 'assets/fonts/cairo-600.ttf', 'assets/fonts/cairo-700.ttf', 'assets/fonts/cairo-800.ttf'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CORE).then(function (c) { return c.addAll(CORE_FILES); }).then(function () { return self.skipWaiting(); }));
