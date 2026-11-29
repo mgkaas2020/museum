@@ -7,7 +7,7 @@ var $ = function (id) { return document.getElementById(id); };
 var canvas = $('gameCanvas'), ctx = canvas.getContext('2d');
 var talkBtn = $('talkBtn'), dlg = $('dlg'), dlgImg = $('dlgImg'), dlgName = $('dlgName'),
     dlgPeriod = $('dlgPeriod'), dlgText = $('dlgText'), dlgSrc = $('dlgSrc'),
-    dlgCredit = $('dlgCredit'), dlgClose = $('dlgClose'), dlgReplay = $('dlgReplay'),
+    dlgCredit = $('dlgCredit'), dlgClose = $('dlgClose'), dlgReplay = $('dlgReplay'), dlgMore = $('dlgMore'),
     intro = $('intro'), introTitle = $('introTitle'), introSub = $('introSub'),
     langLabel = $('langLabel'), avatarLabel = $('avatarLabel'), avatarRow = $('avatarRow'),
     introHint = $('introHint'), museumList = $('museumList'),
@@ -19,22 +19,23 @@ var talkBtn = $('talkBtn'), dlg = $('dlg'), dlgImg = $('dlgImg'), dlgName = $('d
 var STRINGS = {
   'ar-EG': {
     appTitle: 'المتاحف الافتراضية',
-    chooseMuseum: 'اختار المتحف:',
-    sub: 'نسخة تجريبية · المعروضات بتتكلم بنفسها',
-    langLabel: 'اختار لغتك:',
-    avatarLabel: 'اختار شخصيتك:',
-    hint: '🖥️ الكمبيوتر: امشي بالأسهم أو WASD<br>📱 الموبايل: اسحب صوابعك على الشاشة عشان تمشي<br>اقف قدام أي تمثال أو لوحة، واضغط الزر عشان تسمعه بيحكي حكايته',
+    chooseMuseum: 'اختر المتحف:',
+    sub: 'نسخة تجريبية · المعروضات تروي حكاياتها بنفسها',
+    langLabel: 'اختر لغتك:',
+    avatarLabel: 'اختر شخصيتك:',
+    hint: '🖥️ الحاسوب: تحرّك بمفاتيح الأسهم أو WASD<br>📱 الهاتف: مرّر إصبعك على الشاشة لتتحرك<br>قف أمام أي معروض، ثم اضغط الزر لتصغي إلى حكايته',
     start: 'ابدأ الجولة 🚪',
-    talk: '🗣️ اسمع ',
-    replay: '🔊 اسمعه تاني',
+    talk: '🗣️ أصغِ إلى ',
+    replay: '🔊 أعِد الاستماع',
+    more: 'المزيد', less: 'أقل',
     photo: 'الصورة: ',
-    tip: 'اقف قدام أي معروض عشان تسمعه',
+    tip: 'قف أمام أي معروض لتصغي إلى حكايته',
     aboutTitle: 'حول المشروع',
-    about1: 'مشروع تجريبي مجاني بالكامل: متحف افتراضي الزائر بيمشي فيه بشخصيته، ولما يقف قدام معروض ويضغط الزر، المعروض يحكي له حكايته بلغة الزائر.',
+    about1: 'مشروع تجريبي مجاني بالكامل: متحف افتراضي يتجوّل فيه الزائر بشخصيته، وحين يقف أمام معروض ويضغط الزر يروي له المعروض حكايته بلغته.',
     aboutSources: 'المصادر والتراخيص',
     infoSrc: 'مصدر المعلومات',
-    about2: 'كل الصور من ويكيميديا كومنز بتراخيص حرة تسمح بإعادة الاستخدام مع ذكر المصدر، أو ملكية عامة. صوت الشرح مولّد بالذكاء الاصطناعي، والمعلومات مأخوذة من المصادر الموثقة المذكورة مع كل معروض. المعلومات التاريخية في المعروضات مأخوذة من مقالات ويكيبيديا المذكورة مع كل معروض (رخصة CC BY-SA 4.0). نصوص الكلام نفسها كتابة أصلية من تأليفنا، ومش منقولة.',
-    about3: 'المشروع معمول بحيث تنضاف قاعات وحضارات ولغات جديدة من ملفات بيانات منفصلة، من غير أي تعديل في المحرك.'
+    about2: 'كل الصور من ويكيميديا كومنز بتراخيص حرة تسمح بإعادة الاستخدام مع ذكر المصدر، أو من الملكية العامة. الصوت مولَّد بالذكاء الاصطناعي. والمعلومات التاريخية مأخوذة من مقالات ويكيبيديا المذكورة مع كل معروض (رخصة CC BY-SA 4.0). أما نصوص الحديث فهي كتابة أصلية من تأليفنا وليست منقولة.',
+    about3: 'بُني المشروع بحيث تُضاف إليه قاعات وحضارات ولغات جديدة من ملفات بيانات منفصلة، دون أي تعديل في المحرك.'
   },
   'en': {
     appTitle: 'The Virtual Museums',
@@ -46,6 +47,7 @@ var STRINGS = {
     start: 'Start the tour 🚪',
     talk: '🗣️ Hear ',
     replay: '🔊 Play again',
+    more: 'More', less: 'Less',
     photo: 'Photo: ',
     tip: 'Stand in front of an exhibit to hear it speak',
     aboutTitle: 'About this project',
@@ -65,6 +67,7 @@ var STRINGS = {
     start: 'Commencer la visite 🚪',
     talk: '🗣️ Écouter : ',
     replay: '🔊 Réécouter',
+    more: 'Plus', less: 'Moins',
     photo: 'Photo : ',
     tip: 'Placez-vous devant une œuvre pour l\'écouter',
     aboutTitle: 'À propos du projet',
@@ -84,6 +87,7 @@ var STRINGS = {
     start: 'Empezar la visita 🚪',
     talk: '🗣️ Escuchar: ',
     replay: '🔊 Escuchar otra vez',
+    more: 'Más', less: 'Menos',
     photo: 'Foto: ',
     tip: 'Ponte frente a una pieza para escucharla',
     aboutTitle: 'Acerca del proyecto',
@@ -178,14 +182,8 @@ function stopSpeech() {
   if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
 }
 function typeText(full, seconds) {
-  if (typeTimer) clearInterval(typeTimer);
-  var total = Math.max(3000, (seconds && isFinite(seconds) ? seconds * 1000 : full.length * 85));
-  var i = 0, step = full.length / (total / 50);
-  typeTimer = setInterval(function () {
-    i = Math.min(full.length, i + step);
-    dlgText.textContent = full.slice(0, Math.round(i));
-    if (i >= full.length) { clearInterval(typeTimer); typeTimer = null; }
-  }, 50);
+  if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+  dlgText.textContent = full;
 }
 function fallbackTTS(full) {
   curAudio = null;
@@ -199,12 +197,23 @@ function fallbackTTS(full) {
   if (vs.length) u.voice = vs[0];
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
+var tier = 'intro';
+function hasMore(ex) { return !!(ex && ex.data.more && ex.data.more[LANG]); }
+function syncMore(ex) {
+  if (!hasMore(ex)) { dlgMore.classList.add('hidden'); return; }
+  dlgMore.classList.remove('hidden');
+  dlgMore.textContent = tier === 'more' ? STR.less : STR.more;
+}
 function speakExhibit(ex) {
   stopSpeech();
-  var full = L(ex.data.text);
+  var isMore = tier === 'more' && ex.data.more;
+  var txtMap = isMore ? ex.data.more : ex.data.text;
+  var audMap = isMore ? (ex.data.moreAudio || {}) : ex.data.audio;
+  var full = L(txtMap);
   dlgText.textContent = '';
-  var hasOwnText = ex.data.text[LANG] != null;
-  var src = ex.data.audio[LANG] || (!hasOwnText && LANG !== 'ar-EG' && ex.data.audio.en) || (!hasOwnText && ex.data.audio['ar-EG']);
+  var hasOwnText = txtMap[LANG] != null;
+  var src = audMap[LANG] || (!isMore && !hasOwnText && LANG !== 'ar-EG' && audMap.en) || (!isMore && !hasOwnText && audMap['ar-EG']);
+  if (isMore && !src) { typeText(full, null); return; }
   if (!src) { fallbackTTS(full); return; }
   var a = new Audio(src);
   curAudio = a;
@@ -219,20 +228,34 @@ function speakExhibit(ex) {
   if (p && p.catch) p.catch(doFallback);
   setTimeout(function () { if (!playing && !fellBack && dlgText.textContent === '') typeText(full, null); }, 1200);
 }
+function maybeWelcome() {
+  if (!started || !museum || !museum.welcomeText || dlgOpen) return;
+  var key = 'vm-welcomed-' + (currentMuseumId || museum.id);
+  try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
+  var pseudo = { data: { img: '', name: museum.name, period: {}, source: { url: '#', label: '' },
+    credit: null, text: museum.welcomeText, audio: museum.welcomeAudio || {} }, welcome: true };
+  openDialogue(pseudo);
+}
 function openDialogue(ex) {
-  curEx = ex; dlgOpen = true;
-  dlgImg.src = ex.data.img;
+  curEx = ex; dlgOpen = true; tier = 'intro';
+  var wl = !!ex.welcome;
+  dlgImg.parentNode.style.display = wl ? 'none' : '';
+  dlgSrc.style.display = wl ? 'none' : '';
+  dlgImg.src = wl ? '' : ex.data.img;
   dlgName.textContent = L(ex.data.name);
-  dlgPeriod.textContent = L(ex.data.period);
+  dlgPeriod.textContent = wl ? '' : L(ex.data.period);
   dlgSrc.href = ex.data.source.url;
   dlgSrc.textContent = '📚 ' + ex.data.source.label;
   dlgReplay.textContent = STR.replay;
+  syncMore(ex);
   dlgCredit.innerHTML = '';
   var c = ex.data.credit;
-  var a = document.createElement('a');
-  a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
-  a.textContent = STR.photo + c.artist + ' · ' + c.license;
-  dlgCredit.appendChild(a);
+  if (c) {
+    var a = document.createElement('a');
+    a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = STR.photo + c.artist + ' · ' + c.license;
+    dlgCredit.appendChild(a);
+  }
   dlg.classList.remove('hidden');
   speakExhibit(ex);
 }
@@ -268,12 +291,14 @@ canvas.addEventListener('pointercancel', joyEnd);
 talkBtn.addEventListener('click', function () { if (near && !dlgOpen) openDialogue(near); });
 dlgClose.addEventListener('click', closeDialogue);
 dlgReplay.addEventListener('click', function () { if (curEx) speakExhibit(curEx); });
+dlgMore.addEventListener('click', function () { if (!curEx) return; tier = tier === 'more' ? 'intro' : 'more'; syncMore(curEx); speakExhibit(curEx); });
 aboutBtn.addEventListener('click', function () { buildAbout(); about.classList.remove('hidden'); });
 aboutClose.addEventListener('click', function () { about.classList.add('hidden'); });
 startBtn.addEventListener('click', function () {
   started = true; intro.classList.add('hidden'); startBtn.blur();
   homeBtn.classList.remove('hidden');
   updateHallNav();
+  maybeWelcome();
 });
 homeBtn.addEventListener('click', goHome);
 hallPrev.addEventListener('click', function () { setHall(hallIndex - 1); });
@@ -546,7 +571,7 @@ function buildAbout() {
 
 /* ---------- تطبيق قابل للتثبيت (PWA) وحفظ للعمل بدون إنترنت ---------- */
 var PWA_STR = {
-  'ar-EG': { h: 'التطبيق', install: 'ثبّت التطبيق على الموبايل', ios: 'على iPhone: افتح الموقع في Safari، اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".', offline: 'احفظ المتحف للعمل بدون إنترنت', saving: 'جاري الحفظ… ', done: 'اتحفظ. المتحف شغال بدون إنترنت بهذه اللغة.', fail: 'تعذّر الحفظ. جرّب تاني مع اتصال إنترنت.', note: 'بيحمّل صوت اللغة الحالية فقط.', unsup: 'المتصفح ده مش بيدعم الحفظ بدون إنترنت.' },
+  'ar-EG': { h: 'التطبيق', install: 'ثبّت التطبيق على الهاتف', ios: 'على iPhone: افتح الموقع في Safari، اضغط زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".', offline: 'احفظ المتحف للاستخدام دون إنترنت', saving: 'جاري الحفظ… ', done: 'تم الحفظ. يعمل المتحف الآن دون إنترنت بهذه اللغة.', fail: 'تعذّر الحفظ. حاول مجددًا مع اتصال بالإنترنت.', note: 'يُنزَّل صوت اللغة الحالية فقط.', unsup: 'هذا المتصفح لا يدعم الحفظ دون إنترنت.' },
   'en': { h: 'App', install: 'Install the app', ios: 'On iPhone: open the site in Safari, tap Share, then "Add to Home Screen".', offline: 'Save the museum for offline use', saving: 'Saving… ', done: 'Saved. The museum now works offline in this language.', fail: 'Could not save. Try again with an internet connection.', note: 'Downloads the audio for the current language only.', unsup: 'This browser does not support offline saving.' },
   'fr': { h: 'Application', install: "Installer l'application", ios: 'Sur iPhone : ouvrez le site dans Safari, touchez Partager, puis « Sur l\'écran d\'accueil ».', offline: 'Enregistrer le musée hors ligne', saving: 'Enregistrement… ', done: 'Enregistré. Le musée fonctionne hors ligne dans cette langue.', fail: "Échec de l'enregistrement. Réessayez avec une connexion.", note: "Télécharge l'audio de la langue actuelle uniquement.", unsup: "Ce navigateur ne permet pas l'enregistrement hors ligne." },
   'es': { h: 'Aplicación', install: 'Instalar la aplicación', ios: 'En iPhone: abre el sitio en Safari, toca Compartir y luego «Añadir a pantalla de inicio».', offline: 'Guardar el museo sin conexión', saving: 'Guardando… ', done: 'Guardado. El museo funciona sin conexión en este idioma.', fail: 'No se pudo guardar. Inténtalo con conexión a internet.', note: 'Descarga solo el audio del idioma actual.', unsup: 'Este navegador no permite guardar sin conexión.' }
@@ -555,6 +580,8 @@ var deferredInstall = null;
 window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredInstall = e; });
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  var hadCtl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadCtl && !window.__reloaded) { window.__reloaded = true; location.reload(); } });
 }
 function buildPwa() {
   var T = PWA_STR[LANG] || PWA_STR.en;
@@ -576,9 +603,11 @@ function buildPwa() {
   var msg = document.createElement('p'); msg.textContent = T.note;
   ob.addEventListener('click', function () {
     var urls = ['data/museums/' + museum.id + '.js'];
+    if (museum.welcomeAudio && museum.welcomeAudio[LANG]) urls.push(museum.welcomeAudio[LANG]);
     museum.halls.forEach(function (hl) { hl.exhibits.forEach(function (e) {
       if (e.img) urls.push(e.img);
       if (e.audio && e.audio[LANG]) urls.push(e.audio[LANG]);
+      if (e.moreAudio && e.moreAudio[LANG]) urls.push(e.moreAudio[LANG]);
     }); });
     ob.disabled = true; var n = 0;
     caches.open('vm-media-v1').then(function (c) {
@@ -669,6 +698,7 @@ function start(m, id) {
   buildAbout();
   resize();
   if (!loopStarted) { loopStarted = true; requestAnimationFrame(loop); }
+  maybeWelcome();
 }
 
 function loadMuseum(entry) {

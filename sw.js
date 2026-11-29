@@ -1,7 +1,7 @@
 /* Service worker: core files are cached on install, everything else on first use.
    Audio is never pre-downloaded; each clip is cached when it is played or when the
    visitor taps "Save for offline" for one language. */
-var CORE = 'vm-core-v6';
+var CORE = 'vm-core-v8';
 var MEDIA = 'vm-media-v1';
 var CORE_FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'data/index.js',
   'data/museums/egypt.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
@@ -43,6 +43,15 @@ function audio(req) {
   });
 }
 
+function netFirst(req) {
+  return caches.open(CORE).then(function (c) {
+    return fetch(req, { cache: 'no-cache' }).then(function (res) {
+      if (res && res.ok) c.put(req, res.clone());
+      return res;
+    }).catch(function () { return c.match(req).then(function (hit) { return hit || Promise.reject(); }); });
+  });
+}
+
 function swr(req, cacheName) {
   return caches.open(cacheName).then(function (c) {
     return c.match(req).then(function (hit) {
@@ -65,6 +74,6 @@ self.addEventListener('fetch', function (e) {
       return hit || fetch(req).then(function (res) { if (res.ok) { var cp = res.clone(); caches.open(MEDIA).then(function (c) { c.put(req, cp); }); } return res; });
     })); return;
   }
-  if (u.origin === location.origin) { e.respondWith(swr(req, CORE).catch(function () { return caches.match('index.html'); })); return; }
+  if (u.origin === location.origin) { e.respondWith(netFirst(req).catch(function () { return caches.match('index.html'); })); return; }
   if (/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) { e.respondWith(swr(req, MEDIA)); }
 });

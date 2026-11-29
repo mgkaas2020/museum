@@ -82,3 +82,11 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#151210;font
 .wingPill{flex:0 0 auto;background:rgba(30,24,16,.8);color:#e8d9ac;border:2px solid #6e5732;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap}
 .wingPill.sel{background:#f0d987;color:#2a1d12;border-color:#fff3b8;box-shadow:0 0 12px rgba(240,217,135,.7)}
 .wingPill.sel::before{content:'\2713\00a0'}
+.dlgCard{max-width:860px!important;width:860px!important;padding:14px 22px!important}
+#dlgImg{max-height:19vh!important}.dlgImgWrap{padding:6px!important}
+#dlgText{font-size:18px!important;line-height:1.85!important;min-height:0!important;margin:4px 0 8px!important}
+.card h2{font-size:22px!important}
+#dlgText{min-height:228px!important}
+#dlgImg{max-height:15vh!important}
+#dlgMore{background:#c9a227;color:#1a1408;border:2px solid #c9a227;border-radius:10px;padding:8px 18px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;margin:0 8px}
+#dlgMore.hidden{display:none}
