@@ -4,7 +4,8 @@ window.MUSEUM_DATA = {
   "name": {
     "ar-EG": "المتحف الصيني الافتراضي",
     "en": "The Virtual Chinese Museum",
-    "fr": "Le Musée chinois virtuel"
+    "fr": "Le Musée chinois virtuel",
+    "es": "El Museo Chino virtual"
   },
   "theme": {
     "floor": "#e4d3b0",
@@ -23,7 +24,8 @@ window.MUSEUM_DATA = {
       "name": {
         "ar-EG": "معالم الصين",
         "en": "Landmarks of China",
-        "fr": "Les monuments de la Chine"
+        "fr": "Les monuments de la Chine",
+        "es": "Monumentos de China"
       },
       "glyphs": [
         "❖",
@@ -41,26 +43,30 @@ window.MUSEUM_DATA = {
           "name": {
             "ar-EG": "سور الصين العظيم",
             "en": "Great Wall of China",
-            "fr": "Grande Muraille de Chine"
+            "fr": "Grande Muraille de Chine",
+            "es": "Gran Muralla China"
           },
           "period": {
             "ar-EG": "من القرن ٧ ق.م إلى ١٦٤٤ م",
             "en": "7th century BC - 1644",
-            "fr": "VIIe siècle av. J.-C. - 1644"
+            "fr": "VIIe siècle av. J.-C. - 1644",
+            "es": "Siglo VII a. C. - 1644"
           },
           "x": 240,
           "side": "top",
           "img": "assets/img/china/wall.jpg",
           "audio": {
             "ar-EG": "assets/audio/china/ar/wall.v2.ogg",
-            "en": "assets/audio/china/en/wall.ogg",
-            "fr": "assets/audio/china/fr/wall.ogg"
+            "en": "assets/audio/china/en/wall.v2.ogg",
+            "fr": "assets/audio/china/fr/wall.v2.ogg",
+            "es": "assets/audio/china/es/wall.v2.ogg"
           },
           "eraVideo": null,
           "text": {
             "ar-EG": "مش هتقدر تشوفني كلي، ومحدش قدر. أنا سور الصين العظيم، ومش سور واحد زي ما الناس فاكرة. أنا مجموعة تحصينات اتبنت على الحدود الشمالية عشان تحمي البلاد من القبايل الرحّل. أول أجزائي من القرن السابع قبل الميلاد، وفي أيام أسرة تشين اتوصلت ببعضها. وبعدها كل أسرة حاكمة زادت فيا. أشهر أجزائي بناها المينغ، وبالطوب والحجر بدل التراب المدكوك، فبقيت أقوى. وفي سنة ألف وخمسمية وسبعة وستين، القائد تشي جيجوانغ بدأ يبني ألف ومتين برج مراقبة من ممر شانهايغوان لحد تشانغبينغ، وخلصهم سنة ألف وخمسمية وسبعين. وكان فيا إشارات دخان ونار. طولي كله حوالي واحد وعشرين ألف كيلومتر. والناس اللي بتقول إني اتبنيت كلي أيام أول إمبراطور، غلطانة! تفتكر تقدر تمشيني كلي؟",
-            "en": "I am the Great Wall of China, a long chain of fortifications built along the northern borders of China to protect it from raids by nomadic tribes. My oldest parts date back to the 7th century BC, and in the 3rd century BC, Qin Shi Huang, the first emperor of a united China, joined several older walls into a single system. Every dynasty after him added to me. My best-known sections were built by the Ming dynasty, with brick and stone instead of rammed earth, and between 1567 and 1570 twelve hundred watchtowers were built along me. Measured with all my branches, I stretch for more than twenty thousand kilometers.",
-            "fr": "Je suis la Grande Muraille de Chine, une longue chaîne de fortifications bâtie le long des frontières septentrionales de la Chine pour la protéger des raids des peuples nomades. Mes plus anciennes parties remontent au VIIe siècle avant notre ère, et au IIIe siècle avant notre ère, Qin Shi Huang, le premier empereur de la Chine unifiée, a relié plusieurs murs plus anciens en un seul système. Chaque dynastie après lui m'a prolongée. Mes sections les plus célèbres ont été construites par la dynastie Ming, en brique et en pierre au lieu de terre damée, et entre 1567 et 1570, mille deux cents tours de guet ont été érigées le long de moi. Avec toutes mes ramifications, je m'étends sur plus de vingt mille kilomètres."
+            "en": "You won't be able to see all of me, and nobody ever has. I'm the Great Wall of China, and I'm not one wall, like people think. I'm a series of fortifications built along the northern border to protect the land from nomadic tribes. My first parts date from the seventh century BC, and in the Qin dynasty they were joined together. After that, every dynasty added to me. My best-known parts were built by the Ming, with brick and stone instead of packed earth, so I became stronger. In 1567, the general Qi Jiguang began building 1200 watchtowers from Shanhaiguan Pass to Changping, and finished them in 1570. I had smoke and fire signals, too. All of me is about 21,000 kilometres long. And the people who say I was all built in the time of the first emperor are wrong! Do you think you could walk all of me?",
+            "fr": "Tu ne pourras pas me voir en entier, et personne n'y est jamais arrivé. Je suis la Grande Muraille de Chine, et je ne suis pas un seul mur, comme les gens le croient. Je suis une série de fortifications construites le long de la frontière nord pour protéger le pays des tribus nomades. Mes premières parties datent du septième siècle avant Jésus-Christ, et sous la dynastie Qin, on les a reliées entre elles. Ensuite, chaque dynastie a ajouté quelque chose. Mes parties les plus connues ont été construites par les Ming, en brique et en pierre au lieu de terre damée, alors je suis devenue plus solide. En 1567, le général Qi Jiguang a commencé à construire 1200 tours de guet, de la passe de Shanhaiguan à Changping, et il les a finies en 1570. J'avais aussi des signaux de fumée et de feu. Je mesure en tout environ 21 000 kilomètres. Et ceux qui disent que j'ai été entièrement construite à l'époque du premier empereur se trompent ! Crois-tu que tu pourrais me parcourir en entier ?",
+            "es": "No podrás verme entera, y nadie ha podido. Soy la Gran Muralla china, y no soy un solo muro, como cree la gente. Soy una serie de fortificaciones construidas a lo largo de la frontera norte para proteger el país de las tribus nómadas. Mis primeras partes son del siglo siete antes de Cristo, y en la dinastía Qin las unieron entre sí. Después, cada dinastía me fue añadiendo cosas. Mis partes más conocidas las construyeron los Ming, con ladrillo y piedra en vez de tierra apisonada, y así me hice más fuerte. En 1567, el general Qi Jiguang empezó a construir 1200 torres de vigilancia, desde el paso de Shanhaiguan hasta Changping, y las terminó en 1570. También tenía señales de humo y de fuego. En total mido unos 21.000 kilómetros. ¡Y los que dicen que me construyeron entera en tiempos del primer emperador se equivocan! ¿Crees que podrías recorrerme entera?"
           },
           "source": {
             "label": "Wikipedia: Great Wall of China",
@@ -77,26 +83,30 @@ window.MUSEUM_DATA = {
           "name": {
             "ar-EG": "المدينة المحرّمة",
             "en": "Forbidden City",
-            "fr": "Cité interdite"
+            "fr": "Cité interdite",
+            "es": "Ciudad Prohibida"
           },
           "period": {
             "ar-EG": "١٤٠٦ - ١٤٢٠ م",
             "en": "1406-1420",
-            "fr": "1406-1420"
+            "fr": "1406-1420",
+            "es": "1406-1420"
           },
           "x": 600,
           "side": "top",
           "img": "assets/img/china/forbidden.jpg",
           "audio": {
             "ar-EG": "assets/audio/china/ar/forbidden.v2.ogg",
-            "en": "assets/audio/china/en/forbidden.ogg",
-            "fr": "assets/audio/china/fr/forbidden.ogg"
+            "en": "assets/audio/china/en/forbidden.v2.ogg",
+            "fr": "assets/audio/china/fr/forbidden.v2.ogg",
+            "es": "assets/audio/china/es/forbidden.v2.ogg"
           },
           "eraVideo": null,
           "text": {
             "ar-EG": "ادخل بالراحة، أنا المدينة المحرّمة. اتبنيت من سنة ألف وأربعمية وستة لسنة ألف وأربعمية وعشرين، وسكن فيا أربعة وعشرين إمبراطور، أربعتاشر من أسرة مينغ وعشرة من أسرة تشينغ، وفضلت مركز الحكم في الصين أكتر من خمسمية سنة. شايف سوري؟ ارتفاعه حوالي تمانية متر، وحواليه خندق عرضه اتنين وخمسين متر. وفي حكاية إن فيا تسعة آلاف وتسعمية وتسعة وتسعين أوضة، بس الخبرا عدّوا في السنين الأخيرة، ولقوها تمانية آلاف وتمنمية وستة وتمانين بس. تفتكر الحكاية القديمة كانت غلطة عدّ، ولا حلم كبير؟ وآخر إمبراطور، بو يي، اتطرد من هنا سنة ألف وتسعمية وأربعة وعشرين، وبقيت متحف في السنة اللي بعدها. النهارده أنا أكبر مجموعة مبانٍ خشب قديمة محفوظة في الدنيا.",
-            "en": "I am the Forbidden City, the imperial palace in the heart of Beijing. I was built between 1406 and 1420, and twenty-four emperors of the Ming and Qing dynasties lived in me. I remained the center of power in China until 1924. I hold nine hundred and eighty surviving buildings. There is a tale that I have nine thousand nine hundred and ninety-nine rooms, but when experts counted them, they found eight thousand eight hundred and eighty-six. In 1925 I became the Palace Museum, and in 1987 I was inscribed on the UNESCO World Heritage list. I am the largest preserved palace complex in the world.",
-            "fr": "Je suis la Cité interdite, le palais impérial au cœur de Pékin. J'ai été construite entre 1406 et 1420, et vingt-quatre empereurs des dynasties Ming et Qing ont vécu en moi. Je suis restée le centre du pouvoir en Chine jusqu'en 1924. Je compte neuf cent quatre-vingts bâtiments conservés. On raconte que j'aurais neuf mille neuf cent quatre-vingt-dix-neuf pièces, mais quand les experts les ont comptées, ils en ont trouvé huit mille huit cent quatre-vingt-six. En 1925, je suis devenue le Musée du Palais, et en 1987, j'ai été inscrite au patrimoine mondial de l'UNESCO. Je suis le plus grand ensemble palatial préservé au monde."
+            "en": "Come in gently, I'm the Forbidden City. I was built from 1406 to 1420, and 24 emperors lived in me, 14 from the Ming dynasty and 10 from the Qing, and I was the center of power in China for more than 500 years. See my wall? It's about eight metres high, with a moat around it 52 metres wide. There's a story that I have 9999 rooms, but in recent years experts counted, and found only 8886. Do you think the old story was a counting mistake, or a big dream? And the last emperor, Puyi, was thrown out of here in 1924, and I became a museum the year after. Today I'm the largest collection of preserved ancient wooden buildings in the world.",
+            "fr": "Entre doucement, je suis la Cité interdite. J'ai été construite de 1406 à 1420, et 24 empereurs ont vécu chez moi, 14 de la dynastie Ming et 10 de la dynastie Qing, et j'ai été le centre du pouvoir en Chine pendant plus de 500 ans. Tu vois mon mur ? Il fait environ huit mètres de haut, avec des douves de 52 mètres de large tout autour. Il y a une histoire qui dit que j'ai 9999 pièces, mais ces dernières années, des experts ont compté, et n'en ont trouvé que 8886. Crois-tu que la vieille histoire était une erreur de comptage, ou un grand rêve ? Et le dernier empereur, Puyi, a été chassé d'ici en 1924, et je suis devenue un musée l'année suivante. Aujourd'hui, je suis la plus grande collection de bâtiments anciens en bois préservés du monde.",
+            "es": "Entra con cuidado, soy la Ciudad Prohibida. Me construyeron de 1406 a 1420, y 24 emperadores vivieron en mí, 14 de la dinastía Ming y 10 de la dinastía Qing, y fui el centro del poder en China durante más de 500 años. ¿Ves mi muro? Mide unos ocho metros de alto, con un foso de 52 metros de ancho alrededor. Hay una historia que dice que tengo 9999 habitaciones, pero en los últimos años los expertos han contado, y solo han encontrado 8886. ¿Crees que la vieja historia fue un error de cuenta, o un gran sueño? Y el último emperador, Puyi, fue expulsado de aquí en 1924, y al año siguiente me convertí en museo. Hoy soy la mayor colección de edificios antiguos de madera conservados del mundo."
           },
           "source": {
             "label": "Wikipedia: Forbidden City",
@@ -113,26 +123,30 @@ window.MUSEUM_DATA = {
           "name": {
             "ar-EG": "جيش التيراكوتا",
             "en": "Terracotta Army",
-            "fr": "Armée de terre cuite"
+            "fr": "Armée de terre cuite",
+            "es": "Ejército de Terracota"
           },
           "period": {
             "ar-EG": "٢١٠ - ٢٠٩ ق.م",
             "en": "210-209 BC",
-            "fr": "210-209 av. J.-C."
+            "fr": "210-209 av. J.-C.",
+            "es": "210-209 a. C."
           },
           "x": 960,
           "side": "top",
           "img": "assets/img/china/terra.jpg",
           "audio": {
             "ar-EG": "assets/audio/china/ar/terra.v2.ogg",
-            "en": "assets/audio/china/en/terra.ogg",
-            "fr": "assets/audio/china/fr/terra.ogg"
+            "en": "assets/audio/china/en/terra.v2.ogg",
+            "fr": "assets/audio/china/fr/terra.v2.ogg",
+            "es": "assets/audio/china/es/terra.v2.ogg"
           },
           "eraVideo": null,
           "text": {
             "ar-EG": "إحنا مش واحد، إحنا آلاف. جيش التيراكوتا، جنود من الطين المحروق، اتدفنّا مع الإمبراطور تشين شي هوانغ، أول إمبراطور للصين، عشان نحميه في الآخرة. الشغل في مقبرته بدأ سنة مايتين وستة وأربعين قبل الميلاد، والمؤرخ سيما تشيان كتب إن سبعمية ألف عامل اتجندوا فيه. وفضلنا نايمين تحت الأرض أكتر من ألفين سنة، لحد ما فلاحين كانوا بيحفروا بير لقونا صدفة، في تسعة وعشرين مارس سنة ألف وتسعمية وأربعة وسبعين. التقديرات بتقول إن في التلات حفر أكتر من تمانية آلاف جندي، ومية وتلاتين عربية حربية بخمسمية وعشرين حصان. وكل واحد فينا له وش مختلف. وكنا ملونين بألوان زاهية، بس اللون بيبهت أول ما الهوا يلمسه. تعرف أنهي واحد فينا هتبصله؟",
-            "en": "We are the Terracotta Army, soldiers made of baked clay, buried with Qin Shi Huang, the first emperor of China, in 210 BC, to protect him in the afterlife. Work on his tomb began in 246 BC, and the historian Sima Qian wrote that seven hundred thousand workers were conscripted for it. We stayed buried for more than two thousand years, until local farmers discovered us by chance in 1974, near the city of Xi'an. Estimates say the three pits hold more than eight thousand soldiers, and one hundred and thirty chariots with five hundred and twenty horses.",
-            "fr": "Nous sommes l'Armée de terre cuite, des soldats d'argile cuite, enterrés avec Qin Shi Huang, le premier empereur de Chine, en 210 avant notre ère, pour le protéger dans l'au-delà. Les travaux de son tombeau ont commencé en 246 avant notre ère, et l'historien Sima Qian a écrit que sept cent mille ouvriers y furent mobilisés. Nous sommes restés enfouis plus de deux mille ans, jusqu'à ce que des paysans locaux nous découvrent par hasard en 1974, près de la ville de Xi'an. Selon les estimations, les trois fosses contiennent plus de huit mille soldats, et cent trente chars avec cinq cent vingt chevaux."
+            "en": "We're not one, we're thousands. The Terracotta Army, soldiers of baked clay, buried with the Emperor Qin Shi Huang, the first emperor of China, to protect him in the afterlife. Work on his tomb began in 246 BC, and the historian Sima Qian wrote that 700,000 workers were drafted for it. We lay sleeping underground for more than 2000 years, until farmers digging a well found us by chance, on the twenty-ninth of March, 1974. Estimates say that the three pits hold more than 8000 soldiers, 130 war chariots with 520 horses. And every one of us has a different face. We were painted in bright colours, too, but the colour fades as soon as the air touches it. Do you know which one of us you'll look at?",
+            "fr": "Nous ne sommes pas un, nous sommes des milliers. L'armée de terre cuite, des soldats d'argile cuite, enterrés avec l'empereur Qin Shi Huang, le premier empereur de Chine, pour le protéger dans l'au-delà. Les travaux sur son tombeau ont commencé en 246 avant Jésus-Christ, et l'historien Sima Qian a écrit que 700 000 ouvriers y ont été enrôlés. Nous sommes restés endormis sous terre pendant plus de 2000 ans, jusqu'à ce que des paysans qui creusaient un puits nous trouvent par hasard, le 29 mars 1974. Les estimations disent que les trois fosses contiennent plus de 8000 soldats, 130 chars de guerre avec 520 chevaux. Et chacun de nous a un visage différent. Nous étions aussi peints de couleurs vives, mais la couleur s'efface dès que l'air la touche. Sais-tu lequel d'entre nous tu vas regarder ?",
+            "es": "No somos uno, somos miles. El Ejército de Terracota, soldados de barro cocido, enterrados con el emperador Qin Shi Huang, el primer emperador de China, para protegerlo en el más allá. Las obras de su tumba empezaron en el 246 antes de Cristo, y el historiador Sima Qian escribió que se reclutaron 700.000 obreros. Estuvimos durmiendo bajo tierra más de 2000 años, hasta que unos campesinos que cavaban un pozo nos encontraron por casualidad, el 29 de marzo de 1974. Se calcula que las tres fosas guardan más de 8000 soldados, 130 carros de guerra con 520 caballos. Y cada uno de nosotros tiene un rostro distinto. También estábamos pintados con colores vivos, pero el color se desvanece en cuanto el aire lo toca. ¿Sabes a cuál de nosotros vas a mirar?"
           },
           "source": {
             "label": "Wikipedia: Terracotta Army",
@@ -149,26 +163,30 @@ window.MUSEUM_DATA = {
           "name": {
             "ar-EG": "معبد السماء",
             "en": "Temple of Heaven",
-            "fr": "Temple du Ciel"
+            "fr": "Temple du Ciel",
+            "es": "Templo del Cielo"
           },
           "period": {
             "ar-EG": "١٤٢٠ - ١٧٤٩ م",
             "en": "1420-1749",
-            "fr": "1420-1749"
+            "fr": "1420-1749",
+            "es": "1420-1749"
           },
           "x": 240,
           "side": "bottom",
           "img": "assets/img/china/heaven.jpg",
           "audio": {
             "ar-EG": "assets/audio/china/ar/heaven.v2.ogg",
-            "en": "assets/audio/china/en/heaven.ogg",
-            "fr": "assets/audio/china/fr/heaven.ogg"
+            "en": "assets/audio/china/en/heaven.v2.ogg",
+            "fr": "assets/audio/china/fr/heaven.v2.ogg",
+            "es": "assets/audio/china/es/heaven.v2.ogg"
           },
           "eraVideo": null,
           "text": {
             "ar-EG": "اهدا واسمع الصدى. أنا معبد السماء، في جنوب شرق بكين. الإمبراطور يونغلي، اللي بنى المدينة المحرّمة، بناني سنة ألف وأربعمية وعشرين، وكان الأباطرة بييجوا عندي يصلوا للسما عشان الموسم يطلع خير. وسنة ألف وخمسمية وأربعة وتلاتين اتغير اسمي من \"مذبح السماء والأرض\" لمعبد السماء. أشهر مبنى فيا قاعة الصلاة من أجل الحصاد الجيد: دايرة بتلات أسقف، قطرها ستة وتلاتين متر، على تلات طبقات من الرخام، وكلها خشب من غير مسمار واحد. والقاعة الأصلية اتحرقت من صاعقة سنة ألف وتمنمية وتسعة وتمانين. وعندي سور دايري اسمه سور الصدى، بينقل الصوت لمسافات بعيدة. وبيقولوا إن شكلي الدايري وعدد أعمدتي وطبقاتي بيرمزوا لتركيب الكون. جرّب تنده بصوت واطي عند السور... تفتكر حد هيسمعك؟",
-            "en": "I am the Temple of Heaven, in the southeast of Beijing. The Yongle Emperor, who built the Forbidden City, built me in 1420. Every year the emperors came to me to pray to Heaven for a good harvest. In the 16th century I was renamed the Temple of Heaven, and my present layout was largely formed under the Qing dynasty by 1749. My most famous building is the Hall of Prayer for Good Harvests, a round, triple-roofed hall standing on three levels of marble. The original hall burned down after a lightning strike in 1889, and was rebuilt. I was inscribed on the UNESCO World Heritage list in 1998.",
-            "fr": "Je suis le Temple du Ciel, au sud-est de Pékin. L'empereur Yongle, qui a bâti la Cité interdite, m'a construit en 1420. Chaque année, les empereurs venaient chez moi prier le Ciel pour une bonne récolte. Au XVIe siècle, j'ai été rebaptisé Temple du Ciel, et ma disposition actuelle s'est formée sous la dynastie Qing, vers 1749. Mon bâtiment le plus célèbre est la Salle de prière pour les bonnes récoltes, un édifice circulaire à triple toit, posé sur trois niveaux de marbre. La salle d'origine a brûlé après un coup de foudre en 1889, et elle a été reconstruite. J'ai été inscrit au patrimoine mondial de l'UNESCO en 1998."
+            "en": "Be still, and listen to the echo. I'm the Temple of Heaven, in southeast Beijing. The Yongle Emperor, who built the Forbidden City, built me in 1420, and the emperors came to me to pray to Heaven for a good harvest. In 1534, my name changed from the \"Altar of Heaven and Earth\" to the Temple of Heaven. My most famous building is the Hall of Prayer for Good Harvests: a round building with three roofs, 36 metres across, on three levels of marble, and all of it wood, without a single nail. The original hall was burned by lightning in 1889. I have a round wall called the Echo Wall, which carries sound over long distances. And they say my round shape, the number of my columns and my terraces, symbolize the structure of the cosmos. Try calling softly at the wall... do you think anyone will hear you?",
+            "fr": "Reste immobile, et écoute l'écho. Je suis le Temple du Ciel, au sud-est de Pékin. L'empereur Yongle, qui a construit la Cité interdite, m'a construit en 1420, et les empereurs venaient chez moi prier le Ciel pour une bonne récolte. En 1534, mon nom est passé d'« Autel du Ciel et de la Terre » à Temple du Ciel. Mon bâtiment le plus célèbre est la salle de prière pour les bonnes récoltes : un bâtiment rond à trois toits, de 36 mètres de diamètre, sur trois niveaux de marbre, et entièrement en bois, sans un seul clou. La salle d'origine a été brûlée par la foudre en 1889. J'ai un mur rond appelé le Mur de l'écho, qui transporte le son sur de longues distances. Et on dit que ma forme ronde, le nombre de mes colonnes et de mes terrasses symbolisent la structure du cosmos. Essaie d'appeler doucement près du mur... crois-tu que quelqu'un t'entendra ?",
+            "es": "Quédate quieto, y escucha el eco. Soy el Templo del Cielo, al sureste de Pekín. El emperador Yongle, que construyó la Ciudad Prohibida, me construyó en 1420, y los emperadores venían a mí a rezar al Cielo por una buena cosecha. En 1534, mi nombre pasó de «Altar del Cielo y la Tierra» a Templo del Cielo. Mi edificio más famoso es el Salón de la Oración por las Buenas Cosechas: un edificio redondo con tres techos, de 36 metros de diámetro, sobre tres niveles de mármol, y todo de madera, sin un solo clavo. El salón original lo quemó un rayo en 1889. Tengo un muro redondo llamado el Muro del Eco, que lleva el sonido a grandes distancias. Y dicen que mi forma redonda, el número de mis columnas y de mis terrazas simbolizan la estructura del cosmos. Prueba a llamar con suavidad junto al muro... ¿crees que alguien te oirá?"
           },
           "source": {
             "label": "Wikipedia: Temple of Heaven",
@@ -185,26 +203,30 @@ window.MUSEUM_DATA = {
           "name": {
             "ar-EG": "قصر بوتالا",
             "en": "Potala Palace",
-            "fr": "Palais du Potala"
+            "fr": "Palais du Potala",
+            "es": "Palacio de Potala"
           },
           "period": {
             "ar-EG": "١٦٤٥ - ١٦٩٤ م",
             "en": "1645-1694",
-            "fr": "1645-1694"
+            "fr": "1645-1694",
+            "es": "1645-1694"
           },
           "x": 600,
           "side": "bottom",
           "img": "assets/img/china/potala.jpg",
           "audio": {
             "ar-EG": "assets/audio/china/ar/potala.v2.ogg",
-            "en": "assets/audio/china/en/potala.ogg",
-            "fr": "assets/audio/china/fr/potala.ogg"
+            "en": "assets/audio/china/en/potala.v2.ogg",
+            "fr": "assets/audio/china/fr/potala.v2.ogg",
+            "es": "assets/audio/china/es/potala.v2.ogg"
           },
           "eraVideo": null,
           "text": {
             "ar-EG": "هوّن على نفسك، الهوا هنا خفيف. أنا قصر بوتالا، واقف على جبل مربو ري في قلب وادي لاسا، على ارتفاع حوالي تلاتة آلاف وسبعمية متر. اسمي جاي من جبل بوتالاكا، المكان الأسطوري اللي في البوذية بيعتبروه بيت الحاكم الرحيم أفالوكيتيشفارا. الدالاي لاما الخامس بدأ بنايتي سنة ألف وستمية وخمسة وأربعين، وسنة ألف وستمية وتسعة وأربعين انتقل هو وحكومته للقصر الأبيض، والقصر الأحمر اتضاف بين سنة ألف وستمية وتسعين وألف وستمية وأربعة وتسعين. حيطاني تخانتها خمس متر من تحت، وصبّوا نحاس في أساساتي عشان يحميني من الزلازل. فيا تلتاشر دور، وأكتر من ألف أوضة، وعشرة آلاف مزار، وحوالي مايتين ألف تمثال. وفضلت بيت الدالاي لاما لحد سنة ألف وتسعمية وتسعة وخمسين. تفتكر إحساس إنك تبني بيت قريب كده من السما إيه؟",
-            "en": "I am the Potala Palace, standing on Marpo Ri hill in the middle of the Lhasa valley, in Tibet. My name comes from Mount Potalaka, the legendary abode of the compassionate bodhisattva Avalokiteshvara in Buddhist tradition. The fifth Dalai Lama began building me in 1645, and in 1649 he and his government moved into the White Palace, and the Red Palace was added between 1690 and 1694. I rise thirteen stories, and I hold more than a thousand rooms, ten thousand shrines and some two hundred thousand statues. I was the home of the Dalai Lamas until 1959, and I was inscribed on the UNESCO World Heritage list in 1994.",
-            "fr": "Je suis le palais du Potala, dressé sur la colline de Marpo Ri, au milieu de la vallée de Lhassa, au Tibet. Mon nom vient du mont Potalaka, la demeure légendaire du bodhisattva de la compassion, Avalokiteshvara, dans la tradition bouddhiste. Le cinquième dalaï-lama a commencé à me construire en 1645, et en 1649 lui et son gouvernement se sont installés dans le Palais blanc, puis le Palais rouge a été ajouté entre 1690 et 1694. Je compte treize étages, et j'abrite plus de mille pièces, dix mille sanctuaires et environ deux cent mille statues. J'ai été la demeure des dalaï-lamas jusqu'en 1959, et j'ai été inscrit au patrimoine mondial de l'UNESCO en 1994."
+            "en": "Go easy on yourself, the air is thin here. I'm the Potala Palace, standing on Mount Marpo Ri in the heart of the Lhasa Valley, at an altitude of about 3700 metres. My name comes from Mount Potalaka, the legendary place that Buddhists consider the home of Avalokiteshvara, the compassionate ruler. The Fifth Dalai Lama began building me in 1645, and in 1649 he and his government moved into the White Palace, and the Red Palace was added between 1690 and 1694. My walls are five metres thick at the bottom, and copper was poured into my foundations to protect me from earthquakes. I have 13 storeys, more than a thousand rooms, 10,000 shrines, and about 200,000 statues. And I was the Dalai Lama's home until 1959. What do you think it feels like to build a home so close to the sky?",
+            "fr": "Ménage-toi, l'air est mince ici. Je suis le palais du Potala, debout sur la colline de Marpori, au cœur de la vallée de Lhassa, à une altitude d'environ 3700 mètres. Mon nom vient du mont Potalaka, le lieu légendaire que les bouddhistes considèrent comme la demeure d'Avalokiteshvara, le souverain compatissant. Le cinquième dalaï-lama a commencé à me construire en 1645, et en 1649, lui et son gouvernement ont emménagé dans le Palais Blanc, et le Palais Rouge a été ajouté entre 1690 et 1694. Mes murs font cinq mètres d'épaisseur à la base, et du cuivre a été coulé dans mes fondations pour me protéger des tremblements de terre. J'ai 13 étages, plus de mille pièces, 10 000 sanctuaires et environ 200 000 statues. Et j'ai été la demeure du dalaï-lama jusqu'en 1959. À ton avis, qu'est-ce que ça fait de construire une maison si près du ciel ?",
+            "es": "Tómatelo con calma, el aire es fino aquí. Soy el palacio de Potala, en pie sobre la colina de Marpori, en el corazón del valle de Lhasa, a una altitud de unos 3700 metros. Mi nombre viene del monte Potalaka, el lugar legendario que los budistas consideran la morada de Avalokiteshvara, el gobernante compasivo. El quinto dalái lama empezó a construirme en 1645, y en 1649, él y su gobierno se mudaron al Palacio Blanco, y el Palacio Rojo se añadió entre 1690 y 1694. Mis muros tienen cinco metros de grosor en la base, y se vertió cobre en mis cimientos para protegerme de los terremotos. Tengo 13 pisos, más de mil habitaciones, 10.000 santuarios y unas 200.000 estatuas. Y fui el hogar del dalái lama hasta 1959. ¿Qué crees que se siente al construir una casa tan cerca del cielo?"
           },
           "source": {
             "label": "Wikipedia: Potala Palace",
@@ -221,26 +243,30 @@ window.MUSEUM_DATA = {
           "name": {
             "ar-EG": "القصر الصيفي",
             "en": "Summer Palace",
-            "fr": "Palais d'été"
+            "fr": "Palais d'été",
+            "es": "Palacio de Verano"
           },
           "period": {
             "ar-EG": "١٧٤٩ - ١٧٦٤ م",
             "en": "1749-1764",
-            "fr": "1749-1764"
+            "fr": "1749-1764",
+            "es": "1749-1764"
           },
           "x": 960,
           "side": "bottom",
           "img": "assets/img/china/summer.jpg",
           "audio": {
             "ar-EG": "assets/audio/china/ar/summer.v2.ogg",
-            "en": "assets/audio/china/en/summer.ogg",
-            "fr": "assets/audio/china/fr/summer.ogg"
+            "en": "assets/audio/china/en/summer.v2.ogg",
+            "fr": "assets/audio/china/fr/summer.v2.ogg",
+            "es": "assets/audio/china/es/summer.v2.ogg"
           },
           "eraVideo": null,
           "text": {
             "ar-EG": "اقعد اقعد جمب البحيرة شوية. أنا القصر الصيفي، تلات أرباعي مية. حوالي سنة ألف وسبعمية وتسعة وأربعين، الإمبراطور تشيانلونغ قرر يبني قصر هنا عشان يحتفل بعيد ميلاد أمه الستين. وبحيرة كونمينغ اللي قدامك اتحفرت بإيد الإنسان كلها، والتراب اللي طلع منها اتبنى منه تل العمر الطويل. وخلص البناء سنة ألف وسبعمية وأربعة وستين، وكان اسمي وقتها \"حدايق الموج الصافي\". عندي ممشى طويل أطول من سبعمية متر، مزخرف كله. وسنة ألف وتمنمية وستين، القوات البريطانية والفرنسية نهبتني وحرقتني. بعدها الإمبراطورة الأرملة تسيشي جددتني، وبيقولوا إنها استخدمت فلوس كانت مخصصة للأسطول، بس المصادر مش متفقة على الرقم. وسنة ألف وتمنمية وتمانية وتمانين خدت اسمي الحالي، \"يي خه يوان\". هتمشي معايا في الممشى ولا هتركب مركب؟",
-            "en": "I am the Summer Palace, a vast imperial garden in Beijing, three quarters of me water. Around 1749, the Qianlong Emperor decided to build a palace near Jar Hill, to celebrate his mother's sixtieth birthday. Construction was completed in 1764, and my name then was the Gardens of Clear Ripples. Kunming Lake in front of me was dug by human hands, and the soil from it was used to make Longevity Hill. I have a long decorated corridor more than seven hundred meters long. In 1860, British and French forces sacked and burned me, and I was inscribed on the UNESCO World Heritage list in 1998.",
-            "fr": "Je suis le Palais d'été, un vaste jardin impérial à Pékin, dont les trois quarts sont de l'eau. Vers 1749, l'empereur Qianlong a décidé de bâtir un palais près de la colline de la Jarre, pour fêter le soixantième anniversaire de sa mère. La construction s'est achevée en 1764, et je m'appelais alors les Jardins des Ondes claires. Le lac Kunming devant moi a été creusé de main d'homme, et la terre qui en est sortie a servi à former la colline de la Longévité. J'ai un long couloir décoré de plus de sept cents mètres. En 1860, les forces britanniques et françaises m'ont pillé et incendié, et j'ai été inscrit au patrimoine mondial de l'UNESCO en 1998."
+            "en": "Sit by the lake a while. I'm the Summer Palace, and three quarters of me is water. Around 1749, the Emperor Qianlong decided to build a palace here to celebrate his mother's sixtieth birthday. And Kunming Lake in front of you was entirely dug by human hands, and the earth that came out of it was used to build Longevity Hill. The building was finished in 1764, and my name then was the \"Gardens of Clear Ripples.\" I have a long corridor, more than 700 metres, decorated all the way. In 1860, British and French forces sacked me and burned me. Later, the Empress Dowager Cixi rebuilt me, and they say she used money meant for the navy, but the sources don't agree on the amount. And in 1888 I took my present name, \"Yiheyuan.\" Will you walk with me along the corridor, or take a boat?",
+            "fr": "Assieds-toi un moment au bord du lac. Je suis le Palais d'Été, et les trois quarts de moi sont de l'eau. Vers 1749, l'empereur Qianlong a décidé de construire un palais ici pour fêter les 60 ans de sa mère. Et le lac Kunming devant toi a été entièrement creusé de main d'homme, et la terre qui en est sortie a servi à construire la colline de la Longévité. La construction s'est terminée en 1764, et mon nom était alors « Jardins des Ondulations claires ». J'ai une longue galerie, de plus de 700 mètres, décorée sur toute sa longueur. En 1860, des troupes britanniques et françaises m'ont pillé et brûlé. Plus tard, l'impératrice douairière Cixi m'a reconstruit, et on dit qu'elle a utilisé de l'argent destiné à la marine, mais les sources ne s'accordent pas sur le montant. Et en 1888, j'ai pris mon nom actuel, « Yiheyuan ». Marcheras-tu avec moi le long de la galerie, ou prendras-tu un bateau ?",
+            "es": "Siéntate junto al lago un rato. Soy el Palacio de Verano, y tres cuartas partes de mí son agua. Hacia 1749, el emperador Qianlong decidió construir un palacio aquí para celebrar los 60 años de su madre. Y el lago Kunming que tienes delante lo excavó por completo la mano del hombre, y la tierra que salió se usó para construir la colina de la Longevidad. La construcción terminó en 1764, y mi nombre entonces era «Jardines de las Ondas Claras». Tengo un largo corredor, de más de 700 metros, decorado de principio a fin. En 1860, tropas británicas y francesas me saquearon y me quemaron. Más tarde, la emperatriz viuda Cixí me reconstruyó, y dicen que usó dinero destinado a la marina, pero las fuentes no coinciden en la cantidad. Y en 1888 tomé mi nombre actual, «Yiheyuan». ¿Caminarás conmigo por el corredor, o tomarás un bote?"
           },
           "source": {
             "label": "Wikipedia: Summer Palace",
