@@ -33,7 +33,7 @@ var STRINGS = {
     about1: 'مشروع تجريبي مجاني بالكامل: متحف افتراضي الزائر بيمشي فيه بشخصيته، ولما يقف قدام معروض ويضغط الزر، المعروض يحكي له حكايته بلغة الزائر.',
     aboutSources: 'المصادر والتراخيص',
     infoSrc: 'مصدر المعلومات',
-    about2: 'كل الصور من ويكيميديا كومنز بتراخيص حرة تسمح بإعادة الاستخدام مع ذكر المصدر، أو ملكية عامة. صوت الشرح مولّد بالذكاء الاصطناعي، والمعلومات مأخوذة من المصادر الموثقة المذكورة مع كل معروض.',
+    about2: 'كل الصور من ويكيميديا كومنز بتراخيص حرة تسمح بإعادة الاستخدام مع ذكر المصدر، أو ملكية عامة. صوت الشرح مولّد بالذكاء الاصطناعي، والمعلومات مأخوذة من المصادر الموثقة المذكورة مع كل معروض. المعلومات التاريخية في المعروضات مأخوذة من مقالات ويكيبيديا المذكورة مع كل معروض (رخصة CC BY-SA 4.0). نصوص الكلام نفسها كتابة أصلية من تأليفنا، ومش منقولة.',
     about3: 'المشروع معمول بحيث تنضاف قاعات وحضارات ولغات جديدة من ملفات بيانات منفصلة، من غير أي تعديل في المحرك.'
   },
   'en': {
@@ -52,7 +52,7 @@ var STRINGS = {
     about1: 'A free prototype: a virtual museum where the visitor walks around with their own character, and when they stand in front of an exhibit and press the button, the exhibit tells its story in the visitor\'s language.',
     aboutSources: 'Sources and licenses',
     infoSrc: 'information source',
-    about2: 'All photos come from Wikimedia Commons under free licenses that allow reuse with attribution, or are in the public domain. The narration voice is AI-generated, and the information is taken from the documented sources listed with each exhibit.',
+    about2: 'All photos come from Wikimedia Commons under free licenses that allow reuse with attribution, or are in the public domain. The narration voice is AI-generated, and the information is taken from the documented sources listed with each exhibit. The historical facts in the exhibits come from the Wikipedia articles cited with each exhibit (CC BY-SA 4.0). The spoken texts themselves are original writing, not copied.',
     about3: 'The project is built so that new halls, civilizations and languages can be added from separate data files, with no changes to the engine.'
   },
   'fr': {
@@ -71,7 +71,7 @@ var STRINGS = {
     about1: 'Un prototype gratuit : un musée virtuel où le visiteur se promène avec son personnage, et quand il se place devant une œuvre et appuie sur le bouton, l\'œuvre raconte son histoire dans la langue du visiteur.',
     aboutSources: 'Sources et licences',
     infoSrc: 'source d\'information',
-    about2: 'Toutes les photos viennent de Wikimedia Commons sous des licences libres qui permettent la réutilisation avec attribution, ou sont dans le domaine public. La voix du récit est générée par intelligence artificielle, et les informations proviennent des sources documentées indiquées avec chaque œuvre.',
+    about2: 'Toutes les photos viennent de Wikimedia Commons sous des licences libres qui permettent la réutilisation avec attribution, ou sont dans le domaine public. La voix du récit est générée par intelligence artificielle, et les informations proviennent des sources documentées indiquées avec chaque œuvre. Les faits historiques des œuvres proviennent des articles Wikipédia cités avec chaque œuvre (CC BY-SA 4.0). Les textes parlés sont une rédaction originale, non copiée.',
     about3: 'Le projet est conçu pour que de nouvelles salles, civilisations et langues puissent être ajoutées à partir de fichiers de données séparés, sans modifier le moteur.'
   },
   'es': {
@@ -90,7 +90,7 @@ var STRINGS = {
     about1: 'Un prototipo gratuito: un museo virtual donde el visitante pasea con su personaje, y cuando se pone frente a una pieza y pulsa el botón, la pieza cuenta su historia en el idioma del visitante.',
     aboutSources: 'Fuentes y licencias',
     infoSrc: 'fuente de información',
-    about2: 'Todas las fotos provienen de Wikimedia Commons con licencias libres que permiten reutilizarlas con atribución, o son de dominio público. La voz de la narración está generada por inteligencia artificial, y la información procede de las fuentes documentadas que se indican con cada pieza.',
+    about2: 'Todas las fotos provienen de Wikimedia Commons con licencias libres que permiten reutilizarlas con atribución, o son de dominio público. La voz de la narración está generada por inteligencia artificial, y la información procede de las fuentes documentadas que se indican con cada pieza. Los datos históricos de las piezas provienen de los artículos de Wikipedia citados con cada pieza (CC BY-SA 4.0). Los textos hablados son redacción original, no copiada.',
     about3: 'El proyecto está hecho para que se puedan añadir nuevas salas, civilizaciones e idiomas desde archivos de datos separados, sin cambiar el motor.'
   }
 };

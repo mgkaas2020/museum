@@ -1,7 +1,7 @@
 /* Service worker: core files are cached on install, everything else on first use.
    Audio is never pre-downloaded; each clip is cached when it is played or when the
    visitor taps "Save for offline" for one language. */
-var CORE = 'vm-core-v3';
+var CORE = 'vm-core-v4';
 var MEDIA = 'vm-media-v1';
 var CORE_FILES = ['./', 'index.html', 'css/style.css', 'js/app.js', 'data/index.js',
   'data/museums/egypt.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
