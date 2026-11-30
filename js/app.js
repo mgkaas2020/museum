@@ -228,13 +228,15 @@ function speakExhibit(ex) {
   if (p && p.catch) p.catch(doFallback);
   setTimeout(function () { if (!playing && !fellBack && dlgText.textContent === '') typeText(full, null); }, 1200);
 }
+function welcomeKey() { return 'vm-welcomed-' + (currentMuseumId || museum.id); }
+function makeWelcome() {
+  return { data: { img: '', name: museum.name, period: {}, source: { url: '#', label: '' },
+    credit: null, text: museum.welcomeText, audio: museum.welcomeAudio || {} }, welcome: true, key: welcomeKey() };
+}
 function maybeWelcome() {
   if (!started || !museum || !museum.welcomeText || dlgOpen) return;
-  var key = 'vm-welcomed-' + (currentMuseumId || museum.id);
-  try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
-  var pseudo = { data: { img: '', name: museum.name, period: {}, source: { url: '#', label: '' },
-    credit: null, text: museum.welcomeText, audio: museum.welcomeAudio || {} }, welcome: true };
-  openDialogue(pseudo);
+  try { if (localStorage.getItem(welcomeKey())) return; } catch (e) {}
+  openDialogue(makeWelcome());
 }
 function openDialogue(ex) {
   curEx = ex; dlgOpen = true; tier = 'intro';
@@ -259,7 +261,10 @@ function openDialogue(ex) {
   dlg.classList.remove('hidden');
   speakExhibit(ex);
 }
-function closeDialogue() { stopSpeech(); dlgOpen = false; dlg.classList.add('hidden'); }
+function closeDialogue() {
+  stopSpeech(); dlgOpen = false; dlg.classList.add('hidden');
+  if (curEx && curEx.welcome && curEx.key) { try { localStorage.setItem(curEx.key, '1'); } catch (e) {} }
+}
 
 /* ---------- الإدخال ---------- */
 window.addEventListener('keydown', function (e) {
@@ -533,6 +538,7 @@ function buildAbout() {
   var p1 = document.createElement('p');
   p1.textContent = STR.about1;
   aboutBody.appendChild(p1);
+  buildReplay();
   buildPwa();
   var h = document.createElement('h3'); h.textContent = STR.aboutSources;
   aboutBody.appendChild(h);
@@ -568,6 +574,20 @@ function buildAbout() {
   aboutBody.appendChild(p3);
 }
 
+
+var REPLAY_STR = { 'ar-EG': 'أعِد رسالة الترحيب', 'en': 'Replay welcome', 'fr': "Réécouter l'accueil", 'es': 'Repetir la bienvenida' };
+function buildReplay() {
+  if (!museum || !museum.welcomeText) return;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'pickBtn'; b.id = 'replayWelcome';
+  b.textContent = '🔊 ' + (REPLAY_STR[LANG] || REPLAY_STR.en);
+  b.style.margin = '6px 0';
+  b.addEventListener('click', function () {
+    about.classList.add('hidden');
+    if (dlgOpen) closeDialogue();
+    openDialogue(makeWelcome());
+  });
+  aboutBody.appendChild(b);
+}
 
 /* ---------- تطبيق قابل للتثبيت (PWA) وحفظ للعمل بدون إنترنت ---------- */
 var PWA_STR = {
